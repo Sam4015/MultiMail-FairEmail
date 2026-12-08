@@ -195,7 +195,9 @@ android {
             debuggable = false
             minifyEnabled = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig = signingConfigs.release
+            if (rootProject.file("keystore.properties").exists() ||
+                    System.getenv("ANDROID_KEYSTORE_PATH") != null)
+                signingConfig = signingConfigs.release
             buildConfigField "String", "TX_URI", "\"\""
             buildConfigField "String", "GPA_URI", "\"\""
             buildConfigField "String", "INFO_URI", "\"\""
