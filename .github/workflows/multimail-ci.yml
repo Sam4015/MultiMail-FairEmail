@@ -39,15 +39,38 @@ jobs:
       - name: Run lint
         run: ./gradlew --no-daemon --max-workers=2 lintGithubDebug
       - name: Build debug APK
+        id: debug_apk
         run: ./gradlew --no-daemon --max-workers=2 assembleGithubDebug
       - name: Upload debug APK
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: MultiMail-debug
           path: app/build/outputs/apk/github/debug/*.apk
           if-no-files-found: error
+      - name: Enable KVM for the Android emulator
+        run: |
+          sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null <<'RULE'
+          KERNEL=="kvm", GROUP="kvm", MODE="0666"
+          RULE
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo udevadm settle
+          test -r /dev/kvm && test -w /dev/kvm
+
+      - name: Smoke test on Android emulator
+        timeout-minutes: 12
+        run: bash tools/android-ci-emulator.sh
+      - name: Upload emulator screenshots
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: MultiMail-emulator-screenshots
+          path: artifacts/*
+          if-no-files-found: error
+
       - name: Build release APK
         id: release_signing
+        if: ${{ !cancelled() && steps.debug_apk.conclusion == 'success' }}
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -78,37 +101,9 @@ jobs:
           done
           echo "available=true" >> "$GITHUB_OUTPUT"
       - name: Upload release APK
-        uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() && steps.release_signing.conclusion == 'success' }}
+        uses: actions/upload-artifact@v6
         with:
           name: MultiMail-release-${{ steps.release_signing.outputs.available == 'true' && 'signed' || 'unsigned' }}
           path: app/build/outputs/apk/github/release/*.apk
           if-no-files-found: error
-      - name: Enable KVM for the Android emulator
-        run: |
-          sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null <<'RULE'
-          KERNEL=="kvm", GROUP="kvm", MODE="0666"
-          RULE
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-          sudo udevadm settle
-          test -r /dev/kvm && test -w /dev/kvm
-
-      - name: Smoke test on Android emulator
-        timeout-minutes: 20
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 34
-          target: google_apis
-          arch: x86_64
-          profile: pixel_2
-          emulator-boot-timeout: 600
-          emulator-options: -no-window -gpu swiftshader_indirect -memory 3072 -noaudio -no-boot-anim -no-snapshot -camera-back none
-          disable-animations: true
-          script: bash tools/android-smoke-test.sh
-      - name: Upload emulator screenshots
-        if: always()
-        uses: actions/upload-artifact@v5
-        with:
-          name: MultiMail-emulator-screenshots
-          path: artifacts/*
-          if-no-files-found: warn
