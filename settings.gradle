@@ -1,4 +1,10 @@
 pluginManagement {
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.id == "de.undercouch.download")
+                useModule("de.undercouch:gradle-download-task:${requested.version}")
+        }
+    }
     repositories {
         google()
         mavenCentral()
