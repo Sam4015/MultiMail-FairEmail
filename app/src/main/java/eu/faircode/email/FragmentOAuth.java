@@ -498,9 +498,6 @@ public class FragmentOAuth extends FragmentBase {
                 clientId = BuildConfig.YANDEX_OAUTH_CLIENT_ID;
                 redirectUri = Uri.parse(BuildConfig.APPLICATION_ID.replace(".debug", "") +
                         ":/oauth2redirect");
-            } else if ("mailru".equals(id) &&
-                    !TextUtils.isEmpty(BuildConfig.MAILRU_OAUTH_CLIENT_ID)) {
-                clientId = BuildConfig.MAILRU_OAUTH_CLIENT_ID;
             }
 
             // https://openid.net/specs/openid-connect-core-1_0.html#AuthRequest
