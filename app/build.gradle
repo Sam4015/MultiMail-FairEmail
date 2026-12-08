@@ -5,7 +5,11 @@ plugins {
 
 def getVersionCode = { -> return 2344 }
 def getRevision = { -> return "a" }
-def getReleaseName = { -> return "Elopteryx" }
+def getReleaseName = { -> return "MultiMail" }
+def googleOAuthClientId = System.getenv("GOOGLE_OAUTH_CLIENT_ID") ?: "901067882873-pk6d09f91fcsq7286j2mjkvereggoutc.apps.googleusercontent.com"
+def googleOAuthRedirectScheme = (googleOAuthClientId.contains(".apps.googleusercontent.com")
+        ? "com.googleusercontent.apps." + googleOAuthClientId.substring(0, googleOAuthClientId.indexOf(".apps.googleusercontent.com"))
+        : "eu.faircode.email")
 // https://en.wikipedia.org/wiki/List_of_dinosaur_genera
 
 def keystoreProperties = new Properties()
@@ -24,7 +28,7 @@ android {
     // https://apilevels.com/
     // https://developer.android.com/studio/releases#api-level-support
     defaultConfig {
-        applicationId "com.multimail.android"
+        applicationId "com.sam4015.multimail"
         compileSdk = 37
         minSdkVersion 23
         targetSdkVersion 37
@@ -32,9 +36,16 @@ android {
         versionCode getVersionCode()
         versionName "1." + getVersionCode()
 
-        manifestPlaceholders = [namespace: applicationId.replace('.debug', '')]
+        manifestPlaceholders = [
+                namespace: applicationId.replace('.debug', ''),
+                googleOauthRedirectScheme: googleOAuthRedirectScheme
+        ]
 
         buildConfigField "String", "REVISION", "\"" + getRevision() + "\""
+        buildConfigField "String", "GOOGLE_OAUTH_CLIENT_ID", "\"" + googleOAuthClientId + "\""
+        buildConfigField "String", "MICROSOFT_OAUTH_CLIENT_ID", "\"" + (System.getenv("MICROSOFT_OAUTH_CLIENT_ID") ?: "") + "\""
+        buildConfigField "String", "YANDEX_OAUTH_CLIENT_ID", "\"" + (System.getenv("YANDEX_OAUTH_CLIENT_ID") ?: "") + "\""
+        buildConfigField "String", "MAILRU_OAUTH_CLIENT_ID", "\"" + (System.getenv("MAILRU_OAUTH_CLIENT_ID") ?: "") + "\""
         buildConfigField "String", "RELEASE_NAME", "\"" + getReleaseName() + "\""
 
         javaCompileOptions {
