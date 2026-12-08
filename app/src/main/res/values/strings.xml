@@ -5,7 +5,7 @@
     <string name="app_send_self">Send to self</string>
     <string name="app_answer" translatable="false">MultiMail template</string>
     <string name="app_changelog">Changelog</string>
-    <string name="app_welcome">FairEmail is an open source email app focused on privacy and security. For this reason some features might work differently from what you are used to.</string>
+    <string name="app_welcome">MultiMail is an open source email app focused on privacy and security. For this reason some features might work differently from what you are used to.</string>
     <string name="app_limitations">For example, messages are reformatted by default to remove unsafe elements and to improve readability, and opening links needs to be confirmed for safety. Both can be disabled if desired.</string>
     <string name="app_eula" translatable="false">THIS SOFTWARE IS PROVIDED BY THE AUTHOR \'\'AS IS\'\' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</string>
     <string name="app_unsupported">Bugs in the Android version of this particular device cause crashes</string>
@@ -211,10 +211,10 @@
     <string name="title_setup_quick">Quick setup</string>
     <string name="title_setup_intro">Setting up an account is just three steps and after that you can send and receive emails</string>
     <string name="title_setup_simple">There is no need to change any other options</string>
-    <string name="title_setup_issue">FairEmail was developed to help you protect your privacy and represents literally thousands of hours of work. If you have any problems, please contact me first for support before leaving a bad review. I am happy to help!</string>
-    <string name="title_setup_analytics">FairEmail does not display ads and does not track or analyze your behavior.</string>
+    <string name="title_setup_issue">MultiMail was developed to help you protect your privacy and represents literally thousands of hours of work. If you have any problems, please contact me first for support before leaving a bad review. I am happy to help!</string>
+    <string name="title_setup_analytics">MultiMail does not display ads and does not track or analyze your behavior.</string>
     <string name="title_setup_quick_accounts">Add or change accounts</string>
-    <string name="title_setup_quick_support">Some providers make it difficult to add an account. Please do not blame FairEmail for this, but ask for support instead.</string>
+    <string name="title_setup_quick_support">Some providers make it difficult to add an account. Please do not blame MultiMail for this, but ask for support instead.</string>
     <string name="title_setup_quick_hint">The entered email address is used to query the email server and autoconfig.thunderbird.net for configuration information</string>
     <string name="title_setup_quick_patience">Please be patient &#8230;</string>
     <string name="title_setup_quick_imap">IMAP server to receive messages</string>
@@ -245,7 +245,7 @@
     <string name="title_setup_oauth_permission">The email provider has approved OAuth only for the Play Store and GitHub version</string>
     <string name="title_setup_gmail_support">Authorizing Google accounts will work in the Play Store and GitHub version only because Android checks the digital app signature</string>
     <string name="title_setup_gmail_rationale">Please grant permissions to select an account and read your name</string>
-    <string name="title_setup_gmail_permissions">Google will ask for permissions to read (to show messages to you), compose (to save draft messages), send and permanently delete all your email. FairEmail will never delete your messages without your explicit consent. Only you and no one else has access to your messages.</string>
+    <string name="title_setup_gmail_permissions">Google will ask for permissions to read (to show messages to you), compose (to save draft messages), send and permanently delete all your email. MultiMail will never delete your messages without your explicit consent. Only you and no one else has access to your messages.</string>
     <string name="title_setup_gmail_login">If Chrome is signed in to an account, a new account can only be added through Android. This can be avoided by logging out of Chrome via the Chrome sync settings.</string>
     <string name="title_setup_gmail_max">In case of the error message \"You\'re signed in to the maximum number of accounts\", you need to log out the browser from all Google accounts.</string>
     <string name="title_setup_outlook_hint">In the case of an alias address, the Office 365 wizard should probably be used.</string>
@@ -907,7 +907,7 @@
 
     <string name="title_advanced_power_menu">Add actions to the Android power menu</string>
     <string name="title_advanced_send_self">Add \'send to self\' to Android\'s share menu</string>
-    <string name="title_advanced_external_search">Add \'FairEmail search\' to Android text selection menu</string>
+    <string name="title_advanced_external_search">Add \'MultiMail search\' to Android text selection menu</string>
     <string name="title_advanced_sort_answers">Sort reply templates by frequency of use</string>
     <string name="title_advanced_external_answer" translatable="false">Provide reply templates to other apps</string>
     <string name="title_advanced_shortcuts">Show frequently used contacts in Android share menu</string>
@@ -952,7 +952,7 @@
     <string name="title_advanced_ai_input_reply">Input the text of the replied message</string>
     <string name="title_advanced_entered_text">Entered text</string>
     <string name="title_advanced_sdcard">I want to use an SD card</string>
-    <string name="title_advanced_watchdog">Periodically check if FairEmail is still active</string>
+    <string name="title_advanced_watchdog">Periodically check if MultiMail is still active</string>
     <string name="title_advanced_updates">Check for GitHub updates</string>
     <string name="title_advanced_check_weekly">Check weekly instead of daily</string>
     <string name="title_advanced_beta">Check for test versions on BitBucket</string>
@@ -1423,7 +1423,7 @@
     <string name="title_service_protocol">Please double check the protocol (SSL/TLS or STARTTLS)</string>
     <string name="title_service_error10">This account needs to be authenticated again, which can be done via the quick setup wizard</string>
     <string name="title_certificate_error">
-        Due to Google\'s Play Store policies, it is no longer possible to support insecure connections to email servers with certificate issues for the version of FairEmail distributed in the Play Store.
+        Due to Google\'s Play Store policies, it is no longer possible to support insecure connections to email servers with certificate issues for the version of MultiMail distributed in the Play Store.
         Therefore, this issue can only be resolved by your email provider - the above error information may help them resolve this issue.
     </string>
 
@@ -1706,7 +1706,7 @@
     <string name="title_no_recorder">No suitable audio recorder app available</string>
     <string name="title_no_camera">No suitable camera app available</string>
     <string name="title_no_saf">Storage access framework not available</string>
-    <string name="title_no_stream">FairEmail does not have permission to read this file directly</string>
+    <string name="title_no_stream">MultiMail does not have permission to read this file directly</string>
     <string name="title_no_stream_help">This can be solved by selecting the file with a more modern file manager app or by granting permission to read files</string>
     <string name="title_no_permissions">The app used to select the file didn\'t grant permission to read it</string>
     <string name="title_no_internet">No or no suitable internet connection</string>
@@ -1750,14 +1750,14 @@
     <string name="title_ask_show_amp_hint">AMP messages are designed to be dynamic and to interact with the internet and can therefore by definition be used to track you</string>
     <string name="title_ask_view_file">View file %1$s ?</string>
     <string name="title_ask_delete_local">Delete local messages? Messages will remain on the remote server.</string>
-    <string name="title_ask_help">Help improve FairEmail</string>
+    <string name="title_ask_help">Help improve MultiMail</string>
     <string name="title_ask_reporting">Send error reports?</string>
-    <string name="title_reporting_why">Error reporting will help improve FairEmail</string>
+    <string name="title_reporting_why">Error reporting will help improve MultiMail</string>
 
-    <string name="title_ask_review">Please review FairEmail</string>
+    <string name="title_ask_review">Please review MultiMail</string>
     <string name="title_ask_review_rationale">
-        You have been using FairEmail for a while.
-        It would be appreciated if you could rate FairEmail in the Play Store.
+        You have been using MultiMail for a while.
+        It would be appreciated if you could rate MultiMail in the Play Store.
     </string>
     <string name="title_need_help">I need help</string>
     <string name="title_ask_once">This message will only appear once, unless you select \'Later\'</string>
@@ -2408,8 +2408,8 @@
     <string name="title_hint_important">Important</string>
     <string name="title_hint_sync">Downloading messages can take some time, depending on the speed of the provider, internet connection, the device and on the number of messages. While downloading messages the app might respond slower.</string>
     <string name="title_hint_sync_note">By default, not all messages will be downloaded to limit storage space and battery and data usage. You can change this by long pressing a folder in the folder list and selecting \'Fetch more messages\'.</string>
-    <string name="title_hint_battery">Since FairEmail by default always receives messages, Android will report FairEmail as always being active. Therefore it might look as if FairEmail is always consuming battery power although this is in fact not the case.</string>
-    <string name="title_hint_reformat">By default, FairEmail reformats messages for privacy and security reasons. To view the original message, tap the \'full screen\' icon above the message text.</string>
+    <string name="title_hint_battery">Since MultiMail by default always receives messages, Android will report MultiMail as always being active. Therefore it might look as if MultiMail is always consuming battery power although this is in fact not the case.</string>
+    <string name="title_hint_reformat">By default, MultiMail reformats messages for privacy and security reasons. To view the original message, tap the \'full screen\' icon above the message text.</string>
     <string name="title_hint_design">The design is intentionally not distracting, but kept highly functional. There are many options to customize the appearance, but please understand that it is impossible to make everybody completely happy at the same time.</string>
     <string name="title_hint_junk">Spam filtering should be done by the email server and cannot be done reliably on a battery powered device with limited capabilities.</string>
     <string name="title_hint_junk_learn">By moving messages to and from the spam folder, the email server "learns" what spam is</string>
@@ -2512,13 +2512,13 @@
     <string name="title_pro_one_time">%1$s (one-time purchase)</string>
     <string name="title_pro_no_play">Play Store was not found</string>
     <string name="title_pro_info">
-        Developing FairEmail took literally thousands of hours and, despite that, most of the features are free to use.
-        FairEmail takes your privacy seriously and doesn\'t show ads and doesn\'t use tracking or analytics to earn money.
-        To maintain and support FairEmail in the long run, some convenience and advanced features are not free to use.
-        FairEmail shows a small message to remind you of this, which will be removed if you purchase the pro features.
+        Developing MultiMail took literally thousands of hours and, despite that, most of the features are free to use.
+        MultiMail takes your privacy seriously and doesn\'t show ads and doesn\'t use tracking or analytics to earn money.
+        To maintain and support MultiMail in the long run, some convenience and advanced features are not free to use.
+        MultiMail shows a small message to remind you of this, which will be removed if you purchase the pro features.
     </string>
     <string name="title_pro_whichever">Whichever features are chosen as pro features, there is always someone who complains that a feature should be free. Please don\'t be that person.</string>
-    <string name="title_pro_google">FairEmail initiates a Play Store purchase, but ultimately Google manages the entire purchase process. So please don\'t blame the app in case of any problems!</string>
+    <string name="title_pro_google">MultiMail initiates a Play Store purchase, but ultimately Google manages the entire purchase process. So please don\'t blame the app in case of any problems!</string>
     <string name="title_pro_hide">Hide small message for %1$d weeks</string>
     <string name="title_pro_hint">Buying pro features will allow you to use all current and future pro features, will keep this app maintained, and supported.</string>
     <string name="title_pro_price">Why are the pro features so expensive?</string>
@@ -2529,7 +2529,7 @@
     <string name="title_pro_activated">All pro features are activated</string>
     <string name="title_pro_valid">All pro features activated</string>
     <string name="title_pro_invalid">Invalid response</string>
-    <string name="title_pro_support">FairEmail needs your help. Tap to buy pro features to keep the project going or turn off this message.</string>
+    <string name="title_pro_support">MultiMail needs your help. Tap to buy pro features to keep the project going or turn off this message.</string>
 
     <string name="title_boundary_error">Error downloading messages from the mail server</string>
     <string name="title_boundary_retry">Try again</string>
@@ -2552,7 +2552,7 @@
     <string name="title_debug_info_send_remark">Normally, the debug info will be stored as a draft message first, so you can check what will be sent</string>
     <string name="title_debug_info_question">Please use the info button if you just have a question</string>
     <string name="title_unexpected_info_remark">Please describe what you were doing when you got the error:</string>
-    <string name="title_issue_subject" translatable="false">FairEmail %1$s issue</string>
+    <string name="title_issue_subject" translatable="false">MultiMail %1$s issue</string>
 
     <string name="title_widget_title_count">New message count</string>
     <string name="title_widget_title_list">Message list</string>
