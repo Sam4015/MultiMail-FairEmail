@@ -98,11 +98,18 @@ jobs:
           script: |
             mkdir -p artifacts
             # Ignore boot-time emulator noise; validate only events from the app launch onward.
+            # Complete first-boot provisioning so SetupWizard cannot steal focus
+            # or trigger system-server binding timeouts during the app launch test.
+            adb shell settings put global device_provisioned 1
+            adb shell settings put secure user_setup_complete 1
+            adb shell pm disable-user --user 0 com.android.sdksetup || true
+            adb shell am force-stop com.android.sdksetup || true
             adb logcat -c
             adb install -r "$(find "$GITHUB_WORKSPACE/app/build/outputs/apk/github/debug" -maxdepth 1 -type f -name '*.apk' -print -quit)"
-            adb shell monkey -p com.sam4015.multimail.debug 1
-            # Allow the larger virtual device and Android System UI to settle before validation.
-            sleep 60
+            adb shell am force-stop com.sam4015.multimail.debug
+            adb shell am start -W -n com.sam4015.multimail.debug/eu.faircode.email.ActivityMain
+            # Give the app's initial setup/navigation transition time to settle.
+            sleep 90
             adb shell pidof com.sam4015.multimail.debug | grep -q '[0-9]'
             adb logcat -d -v threadtime > artifacts/logcat.txt
             adb shell dumpsys window > artifacts/window.txt
