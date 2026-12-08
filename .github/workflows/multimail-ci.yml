@@ -95,34 +95,4 @@ jobs:
           emulator-boot-timeout: 900
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back none
           disable-animations: true
-          script: |
-            set -eu
-            APK="$(find "$GITHUB_WORKSPACE/app/build/outputs/apk" -type f -name '*.apk' -print -quit 2>/dev/null || true)"
-            if [ -z "$APK" ]; then
-              echo "No APK found under app/build/outputs/apk"
-              find "$GITHUB_WORKSPACE/app/build/outputs" -maxdepth 6 -type f -print 2>/dev/null || true
-              exit 1
-            fi
-            echo "Installing APK: $APK"
-            attempt=0
-            until adb get-state 2>/dev/null | grep -q '^device$'; do
-              attempt=$((attempt + 1))
-              if [ "$attempt" -ge 30 ]; then
-                echo "Emulator did not become ready for ADB"
-                adb devices -l || true
-                exit 1
-              fi
-              sleep 2
-            done
-            adb install -r "$APK"
-            adb shell monkey -p com.sam4015.multimail 1
-            sleep 15
-            if ! adb shell pidof com.sam4015.multimail; then
-              echo "MultiMail process is not running"
-              adb logcat -d -t 5000 | tail -n 250
-              exit 1
-            fi
-            if adb logcat -d -t 5000 | grep -q "FATAL EXCEPTION"; then
-              adb logcat -d -t 5000 | grep -A 30 -B 5 "FATAL EXCEPTION"
-              exit 1
-            fi
+          script: python3 -c 'import glob, os, subprocess, sys, time; apks=glob.glob(os.path.join(os.environ["GITHUB_WORKSPACE"],"app/build/outputs/apk/github/debug","*.apk")); apk=apks[0] if apks else None; print("Debug APK:",apk,flush=True); sys.exit("No debug APK found") if apk is None else None; ready=False; exec("for attempt in range(60):\n result=subprocess.run([\"adb\",\"get-state\"],capture_output=True,text=True)\n if result.returncode==0 and result.stdout.strip()==\"device\":\n  ready=True\n  break\n time.sleep(2)"); sys.exit("ADB device did not become ready") if not ready else None; subprocess.run(["adb","install","-r",apk],check=True); subprocess.run(["adb","shell","monkey","-p","com.sam4015.multimail","1"],check=True); time.sleep(15); pid=subprocess.run(["adb","shell","pidof","com.sam4015.multimail"],capture_output=True,text=True); print("App PID:",pid.stdout.strip(),flush=True); sys.exit("MultiMail process is not running") if pid.returncode!=0 or not pid.stdout.strip() else None; logs=subprocess.run(["adb","logcat","-d","-t","5000"],capture_output=True,text=True).stdout; fatal=logs.find("FATAL EXCEPTION"); print(logs[max(0,fatal-500):fatal+3000] if fatal>=0 else "No FATAL EXCEPTION found",flush=True); sys.exit("Fatal exception detected") if fatal>=0 else None'
