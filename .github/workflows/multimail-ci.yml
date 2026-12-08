@@ -96,23 +96,26 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -no-sim -camera-back none
           disable-animations: true
           script: |
+            mkdir -p artifacts
+            # Ignore boot-time emulator noise; validate only events from the app launch onward.
+            adb logcat -c
             adb install -r "$(find "$GITHUB_WORKSPACE/app/build/outputs/apk/github/debug" -maxdepth 1 -type f -name '*.apk' -print -quit)"
             adb shell monkey -p com.sam4015.multimail.debug 1
-            sleep 30
-            mkdir -p artifacts
+            sleep 45
             adb shell pidof com.sam4015.multimail.debug | grep -q '[0-9]'
             adb logcat -d -v threadtime > artifacts/logcat.txt
             adb shell dumpsys window > artifacts/window.txt
             adb shell dumpsys activity activities > artifacts/activities.txt
-            adb shell dumpsys activity anr > artifacts/anr.txt
-            adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' > artifacts/focus.txt
+            adb shell dumpsys activity > artifacts/activity-diagnostics.txt
+            grep -E 'mCurrentFocus|mFocusedApp' artifacts/window.txt > artifacts/focus.txt
             adb shell screencap -p /sdcard/multimail-running.png
             adb pull /sdcard/multimail-running.png artifacts/multimail-running.png
-            grep -q 'com.sam4015.multimail' artifacts/focus.txt
-            ! grep -E 'ANR in com\\.sam4015\\.multimail|FATAL EXCEPTION.*com\\.sam4015\\.multimail' artifacts/logcat.txt
+            # The foreground window must belong to MultiMail, not merely its task.
+            grep -E 'mCurrentFocus=.*(com\\.sam4015\\.multimail\\.debug|eu\\.faircode\\.email)' artifacts/focus.txt
+            ! grep -E 'ANR in com\\.sam4015\\.multimail\\.debug|FATAL EXCEPTION.*com\\.sam4015\\.multimail\\.debug' artifacts/logcat.txt
             ! grep -E 'ANR in com\\.android\\.systemui|ANR in com\\.android\\.phone|Input dispatching timed out' artifacts/logcat.txt
-            ! grep -E 'System UI isn.t responding|Close app|Wait' artifacts/window.txt
-            echo "Foreground verified; diagnostics captured; no app/system UI ANR dialog detected"
+            ! grep -E 'Application Not Responding|System UI isn.t responding|Close app|Wait' artifacts/window.txt
+            echo "MultiMail foreground verified; diagnostics captured; no app or system ANR detected after launch"
       - name: Upload emulator screenshots
         if: always()
         uses: actions/upload-artifact@v4
