@@ -96,7 +96,7 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back none
           disable-animations: true
           script: |
-            adb install -r "$GITHUB_WORKSPACE/app/build/outputs/apk/github/debug/app-github-debug.apk"
+            adb install -r "$(find "$GITHUB_WORKSPACE/app/build/outputs/apk/github/debug" -maxdepth 1 -type f -name '*.apk' -print -quit)"
             adb shell monkey -p com.sam4015.multimail.debug 1
             sleep 15
             adb shell pidof com.sam4015.multimail.debug | grep -q '[0-9]'
