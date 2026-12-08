@@ -109,14 +109,19 @@ jobs:
             adb shell dumpsys activity activities > artifacts/activities.txt
             adb shell dumpsys activity > artifacts/activity-diagnostics.txt
             grep -E 'mCurrentFocus|mFocusedApp' artifacts/window.txt > artifacts/focus.txt
+            # Capture before assertions so a failed smoke test still uploads evidence.
             adb shell screencap -p /sdcard/multimail-running.png
             adb pull /sdcard/multimail-running.png artifacts/multimail-running.png
-            # Verify that Android resumed MultiMail. A system-server/FallbackHome ANR
-            # must be recorded, but must not be misreported as an app crash.
+            # Confirm that MultiMail is the visible foreground window, not merely
+            # a resumed activity hidden behind an Android "isn't responding" dialog.
+            if ! grep -E 'mCurrentFocus=.*(com[.]sam4015[.]multimail[.]debug|eu[.]faircode[.]email)' artifacts/focus.txt; then
+              echo "::error::MultiMail is not the focused window; inspect focus.txt, window.txt and logcat.txt for emulator/System UI ANRs"
+              exit 1
+            fi
             grep -E 'mResumedActivity=.*(com[.]sam4015[.]multimail[.]debug|eu[.]faircode[.]email)|ResumedActivity:.*(com[.]sam4015[.]multimail[.]debug|eu[.]faircode[.]email)' artifacts/activities.txt
-            # Fail only for crashes/ANRs belonging to the app under test.
+            # Fail for app crashes/ANRs; system ANRs are diagnosed by the focus check above.
             ! grep -E 'ANR in com[.]sam4015[.]multimail[.]debug|FATAL EXCEPTION.*(com[.]sam4015[.]multimail[.]debug|eu[.]faircode[.]email)' artifacts/logcat.txt
-            echo "MultiMail resumed and no app-specific ANR/crash detected; system diagnostics captured separately"
+            echo "MultiMail is foreground-focused and no app-specific crash/ANR was detected"
       - name: Upload emulator screenshots
         if: always()
         uses: actions/upload-artifact@v4
