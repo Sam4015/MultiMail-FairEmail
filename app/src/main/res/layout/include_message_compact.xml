@@ -291,6 +291,7 @@
         android:singleLine="true"
         android:text="Subject"
         android:textAppearance="@style/TextAppearance.AppCompat.Small"
+        android:textStyle="bold"
         app:layout_constraintEnd_toStartOf="@+id/tvCount"
         app:layout_constraintStart_toEndOf="@id/ivAttachments"
         app:layout_constraintTop_toBottomOf="@id/tvFrom" />
