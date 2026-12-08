@@ -88,10 +88,12 @@ jobs:
           ANDROID_I_WANT_MY_TCG: 'yes'
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          # Use a lighter AVD image: API 34 repeatedly stalls system_server on
+          # GitHub's software-emulated runner before the app can be foregrounded.
+          api-level: 30
           target: default
           arch: x86_64
-          profile: pixel_5
+          profile: pixel_2
           emulator-boot-timeout: 900
           emulator-options: -no-window -gpu swiftshader_indirect -memory 4096 -noaudio -no-boot-anim -no-snapshot -no-sim -camera-back none
           disable-animations: true
