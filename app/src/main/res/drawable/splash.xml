@@ -3,7 +3,11 @@
         android:width="200dp"
         android:height="200dp">
         <shape>
-            <solid android:color="@android:color/darker_gray" />
+            <gradient
+                android:angle="135"
+                android:startColor="#365CF5"
+                android:endColor="#16B8A6"
+                android:type="linear" />
             <corners android:radius="400px" />
         </shape>
     </item>
