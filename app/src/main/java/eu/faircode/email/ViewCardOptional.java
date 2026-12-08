@@ -61,8 +61,10 @@ public class ViewCardOptional extends CardView {
 
         margin = Helper.dp2pixels(context, (padding + (cards ? 1 : 0)) * 3);
 
-        setRadius(cards ? margin : 0);
-        setCardElevation(0);
+        // MultiMail card treatment: softer corners and a subtle lift, while
+        // keeping the original optional-card preference and transparent mode.
+        setRadius(cards ? Helper.dp2pixels(context, 12) : 0);
+        setCardElevation(cards ? Helper.dp2pixels(context, 1) : 0);
         setCardBackgroundColor(Color.TRANSPARENT);
     }
 
