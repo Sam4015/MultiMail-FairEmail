@@ -27,7 +27,7 @@
     <attr name="colorInfoBackground" format="reference" />
     <attr name="activatableItemBackground" format="reference" />
 
-    <style name="AppThemeBaseLight" parent="Theme.AppCompat.Light.NoActionBar">
+    <style name="AppThemeBaseLight" parent="Theme.Material3.Light.NoActionBar">
         <item name="themeName">light</item>
         <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
         <item name="android:windowSplashScreenBackground" tools:targetApi="s">
@@ -102,7 +102,7 @@
         <item name="viewInflaterClass">eu.faircode.email.AppCompatViewInflaterEx</item>
     </style>
 
-    <style name="AppThemeBaseDark" parent="Theme.AppCompat.NoActionBar">
+    <style name="AppThemeBaseDark" parent="Theme.Material3.Dark.NoActionBar">
         <item name="themeName">dark</item>
         <item name="isLightTheme">false</item>
         <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
@@ -184,6 +184,14 @@
     <!-- Light -->
 
     <style name="AppThemeBlueOrangeLight" parent="AppThemeBaseLight">
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#DEE5FF</item>
+        <item name="colorOnPrimaryContainer">#10235D</item>
+        <item name="colorSurface">#F7F8FC</item>
+        <item name="colorOnSurface">#172033</item>
+        <item name="colorOnSurfaceVariant">#475569</item>
+        <item name="colorOutline">#737D92</item>
+        <item name="colorSurfaceContainer">#F2F5FC</item>
         <item name="colorPrimary">@color/lightBluePrimary</item>
         <item name="colorPrimaryDark">@color/lightBluePrimaryDark</item>
         <item name="colorAccent">@color/lightAmberAccent</item>
@@ -287,6 +295,14 @@
     <!-- Dark -->
 
     <style name="AppThemeBlueOrangeDark" parent="AppThemeBaseDark">
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#304576</item>
+        <item name="colorOnPrimaryContainer">#E3EAFF</item>
+        <item name="colorSurface">#111827</item>
+        <item name="colorOnSurface">#F3F5FA</item>
+        <item name="colorOnSurfaceVariant">#B9C6DE</item>
+        <item name="colorOutline">#8291AD</item>
+        <item name="colorSurfaceContainer">#1B263B</item>
         <item name="colorPrimary">@color/darkBluePrimary</item>
         <item name="colorPrimaryDark">@color/darkBluePrimaryDark</item>
         <item name="colorAccent">@color/darkAmberAccent</item>

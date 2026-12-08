@@ -68,9 +68,7 @@ import net.openid.appauth.AuthorizationResponse;
 import net.openid.appauth.AuthorizationService;
 import net.openid.appauth.AuthorizationServiceConfiguration;
 import net.openid.appauth.ClientAuthentication;
-import net.openid.appauth.ClientSecretPost;
 import net.openid.appauth.GrantTypeValues;
-import net.openid.appauth.NoClientAuthentication;
 import net.openid.appauth.ResponseTypeValues;
 import net.openid.appauth.TokenRequest;
 import net.openid.appauth.TokenResponse;
@@ -525,7 +523,7 @@ public class FragmentOAuth extends FragmentBase {
 
             AuthorizationRequest authRequest = authRequestBuilder.build();
 
-            EntityLog.log(context, "OAuth request provider=" + provider.id + " uri=" + authRequest.toUri());
+            EntityLog.log(context, "OAuth request provider=" + provider.id);
             Intent authIntent;
             try {
                 authIntent = authService.getAuthorizationRequestIntent(authRequest);
@@ -615,8 +613,6 @@ public class FragmentOAuth extends FragmentBase {
             JSONObject jauthstate = new JSONObject(json);
             int random = jauthstate.optInt(FAIREMAIL_RANDOM, -1);
             long expire = jauthstate.optLong(FAIREMAIL_EXPIRE, -1);
-            jauthstate.remove(FAIREMAIL_RANDOM);
-            prefs.edit().remove("oauth." + auth.state).apply();
             long now = new Date().getTime();
 
             if (random != returnedRandom)
@@ -624,18 +620,17 @@ public class FragmentOAuth extends FragmentBase {
             if (expire < now)
                 throw new SecurityException("Session expired " + new Date(expire) + " < " + new Date(now));
 
+            prefs.edit().remove(key).apply();
+            jauthstate.remove(FAIREMAIL_RANDOM);
+            jauthstate.remove(FAIREMAIL_EXPIRE);
             final AuthState authState = AuthState.jsonDeserialize(jauthstate);
 
-            Log.i("OAuth get token provider=" + provider.id + " state=" + auth.state);
+            Log.i("OAuth get token provider=" + provider.id);
             authState.update(auth, null);
 
             AuthorizationService authService = new AuthorizationService(getContext());
 
-            ClientAuthentication clientAuth;
-            if (oauth.clientSecret == null)
-                clientAuth = NoClientAuthentication.INSTANCE;
-            else
-                clientAuth = new ClientSecretPost(oauth.clientSecret);
+            ClientAuthentication clientAuth = oauth.clientAuthentication(auth.request.clientId);
 
             TokenRequest.Builder builder = new TokenRequest.Builder(
                     auth.request.configuration,
@@ -665,7 +660,6 @@ public class FragmentOAuth extends FragmentBase {
                                 Set<String> scopeSet = access.getScopeSet();
                                 String[] scopes = (scopeSet == null ? new String[0] : scopeSet.toArray(new String[0]));
                                 Log.i("OAuth got token provider=" + provider.id +
-                                        " state=" + auth.state +
                                         " scopes=" + TextUtils.join(",", scopes));
 
                                 if (TextUtils.isEmpty(access.refreshToken))

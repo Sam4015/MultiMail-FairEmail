@@ -82,9 +82,7 @@ import net.openid.appauth.AuthorizationResponse;
 import net.openid.appauth.AuthorizationService;
 import net.openid.appauth.AuthorizationServiceConfiguration;
 import net.openid.appauth.ClientAuthentication;
-import net.openid.appauth.ClientSecretPost;
 import net.openid.appauth.GrantTypeValues;
-import net.openid.appauth.NoClientAuthentication;
 import net.openid.appauth.ResponseTypeValues;
 import net.openid.appauth.TokenRequest;
 import net.openid.appauth.TokenResponse;
@@ -1404,11 +1402,7 @@ public class FragmentSetup extends FragmentBase implements SharedPreferences.OnS
 
             AuthorizationService authService = new AuthorizationService(context);
 
-            ClientAuthentication clientAuth;
-            if (provider.graph.clientSecret == null)
-                clientAuth = NoClientAuthentication.INSTANCE;
-            else
-                clientAuth = new ClientSecretPost(provider.graph.clientSecret);
+            ClientAuthentication clientAuth = provider.graph.clientAuthentication(auth.request.clientId);
 
             TokenRequest.Builder builder = new TokenRequest.Builder(
                     auth.request.configuration,

@@ -32,6 +32,10 @@ import android.util.Xml;
 import androidx.annotation.NonNull;
 import androidx.preference.PreferenceManager;
 
+import net.openid.appauth.ClientAuthentication;
+import net.openid.appauth.ClientSecretPost;
+import net.openid.appauth.NoClientAuthentication;
+
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.xmlpull.v1.XmlPullParser;
@@ -1595,6 +1599,12 @@ public class EmailProvider implements Parcelable {
         String privacy;
         String prompt;
         Map<String, String> parameters;
+
+        ClientAuthentication clientAuthentication(String requestClientId) {
+            if (clientSecret != null && clientId != null && clientId.equals(requestClientId))
+                return new ClientSecretPost(clientSecret);
+            return NoClientAuthentication.INSTANCE;
+        }
 
         boolean askTenant() {
             return (authorizationEndpoint.contains("{tenant}") ||

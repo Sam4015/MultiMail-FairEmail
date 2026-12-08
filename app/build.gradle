@@ -529,6 +529,8 @@ configurations.configureEach {
 }
 
 dependencies {
+    testImplementation "junit:junit:4.13.2"
+
     //implementation fileTree(dir: 'libs', include: ['*.jar'])
 
     def desugar_version = "2.1.5"

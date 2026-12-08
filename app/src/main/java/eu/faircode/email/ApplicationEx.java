@@ -203,9 +203,6 @@ public class ApplicationEx extends Application
 
         ConnectionHelper.setupProxy(this);
 
-        if (BuildConfig.DEBUG)
-            UriHelper.test(this);
-
         CoalMine.install(this);
 
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
@@ -275,6 +272,9 @@ public class ApplicationEx extends Application
 
         Log.setup(this);
         CoalMine.setup(leak_canary);
+
+        if (BuildConfig.DEBUG)
+            Helper.getParallelExecutor().execute(() -> UriHelper.test(this));
 
         upgrade(this);
 

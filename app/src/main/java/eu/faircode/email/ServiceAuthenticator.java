@@ -33,10 +33,9 @@ import androidx.preference.PreferenceManager;
 import net.openid.appauth.AppAuthConfiguration;
 import net.openid.appauth.AuthState;
 import net.openid.appauth.AuthorizationException;
+import net.openid.appauth.AuthorizationResponse;
 import net.openid.appauth.AuthorizationService;
 import net.openid.appauth.ClientAuthentication;
-import net.openid.appauth.ClientSecretPost;
-import net.openid.appauth.NoClientAuthentication;
 import net.openid.appauth.browser.BrowserDescriptor;
 import net.openid.appauth.browser.BrowserMatcher;
 
@@ -202,14 +201,11 @@ public class ServiceAuthenticator extends Authenticator {
                     " force=" + forceRefresh +
                     " last=" + (last_force < 0 ? null : new Date(last_force)));
 
-            ClientAuthentication clientAuth;
             EmailProvider provider = EmailProvider.getProvider(context, id);
             EmailProvider.OAuth oauth = (auth_type == AUTH_TYPE_GRAPH ? provider.graph : provider.oauth);
-
-            if (oauth.clientSecret == null)
-                clientAuth = NoClientAuthentication.INSTANCE;
-            else
-                clientAuth = new ClientSecretPost(oauth.clientSecret);
+            AuthorizationResponse authorization = authState.getLastAuthorizationResponse();
+            ClientAuthentication clientAuth = oauth.clientAuthentication(
+                    authorization == null ? null : authorization.request.clientId);
 
             ErrorHolder holder = new ErrorHolder();
             Semaphore semaphore = new Semaphore(0);

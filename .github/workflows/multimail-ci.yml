@@ -25,9 +25,9 @@ jobs:
       YANDEX_OAUTH_CLIENT_ID: ${{ secrets.YANDEX_OAUTH_CLIENT_ID }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
@@ -35,114 +35,79 @@ jobs:
       - name: Make Gradle executable
         run: chmod +x gradlew
       - name: Run unit tests
-        run: ./gradlew --no-daemon --max-workers=2 testGithubDebug
+        run: ./gradlew --no-daemon --max-workers=2 testGithubDebugUnitTest
       - name: Run lint
         run: ./gradlew --no-daemon --max-workers=2 lintGithubDebug
       - name: Build debug APK
         run: ./gradlew --no-daemon --max-workers=2 assembleGithubDebug
       - name: Upload debug APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: MultiMail-debug
           path: app/build/outputs/apk/github/debug/*.apk
           if-no-files-found: error
-      - name: Check release signing configuration
+      - name: Build release APK
         id: release_signing
-        env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-        run: |
-          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
-            echo "available=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "available=false" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Prepare release signing key
-        if: steps.release_signing.outputs.available == 'true'
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          KEYSTORE_PATH="$RUNNER_TEMP/multimail-release.jks"
-          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
-          {
-            echo "ANDROID_KEYSTORE_PATH=$KEYSTORE_PATH"
-            echo "ANDROID_KEYSTORE_PASSWORD=$ANDROID_KEYSTORE_PASSWORD"
-            echo "ANDROID_KEY_ALIAS=$ANDROID_KEY_ALIAS"
-            echo "ANDROID_KEY_PASSWORD=$ANDROID_KEY_PASSWORD"
-          } >> "$GITHUB_ENV"
-      - name: Build release APK
-        run: ./gradlew --no-daemon --max-workers=2 assembleGithubRelease
+          if [[ -z "$ANDROID_KEYSTORE_BASE64" && -z "$ANDROID_KEYSTORE_PASSWORD" &&
+                -z "$ANDROID_KEY_ALIAS" && -z "$ANDROID_KEY_PASSWORD" ]]; then
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            ./gradlew --no-daemon --max-workers=2 assembleGithubRelease
+            exit
+          fi
+
+          : "${ANDROID_KEYSTORE_BASE64:?Missing release keystore}"
+          : "${ANDROID_KEYSTORE_PASSWORD:?Missing release keystore password}"
+          : "${ANDROID_KEY_ALIAS:?Missing release key alias}"
+          : "${ANDROID_KEY_PASSWORD:?Missing release key password}"
+
+          ANDROID_KEYSTORE_PATH=$(mktemp "$RUNNER_TEMP/multimail-release.XXXXXXXX")
+          export ANDROID_KEYSTORE_PATH
+          trap 'rm -f "$ANDROID_KEYSTORE_PATH"' EXIT
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$ANDROID_KEYSTORE_PATH"
+          unset ANDROID_KEYSTORE_BASE64
+
+          ./gradlew --no-daemon --max-workers=2 assembleGithubRelease
+          for apk in app/build/outputs/apk/github/release/*.apk; do
+            "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$apk"
+          done
+          echo "available=true" >> "$GITHUB_OUTPUT"
       - name: Upload release APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: MultiMail-release-${{ steps.release_signing.outputs.available == 'true' && 'signed' || 'unsigned' }}
           path: app/build/outputs/apk/github/release/*.apk
           if-no-files-found: error
+      - name: Enable KVM for the Android emulator
+        run: |
+          sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null <<'RULE'
+          KERNEL=="kvm", GROUP="kvm", MODE="0666"
+          RULE
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo udevadm settle
+          test -r /dev/kvm && test -w /dev/kvm
+
       - name: Smoke test on Android emulator
         timeout-minutes: 20
-        env:
-          # GitHub-hosted runners may not expose /dev/kvm. The emulator
-          # otherwise exits immediately when the action falls back to -accel off.
-          ANDROID_I_WANT_MY_TCG: 'yes'
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          # Use a lighter AVD image: API 34 repeatedly stalls system_server on
-          # GitHub's software-emulated runner before the app can be foregrounded.
-          api-level: 30
-          target: default
+          api-level: 34
+          target: google_apis
           arch: x86_64
           profile: pixel_2
-          emulator-boot-timeout: 900
-          emulator-options: -no-window -gpu swiftshader_indirect -memory 4096 -noaudio -no-boot-anim -no-snapshot -no-sim -camera-back none
+          emulator-boot-timeout: 600
+          emulator-options: -no-window -gpu swiftshader_indirect -memory 3072 -noaudio -no-boot-anim -no-snapshot -camera-back none
           disable-animations: true
-          script: |
-            mkdir -p artifacts
-            # Ignore boot-time emulator noise; validate only events from the app launch onward.
-            # Complete first-boot provisioning so SetupWizard cannot steal focus
-            # or trigger system-server binding timeouts during the app launch test.
-            adb shell settings put global device_provisioned 1
-            adb shell settings put secure user_setup_complete 1
-            adb shell pm disable-user --user 0 com.android.sdksetup || true
-            adb shell am force-stop com.android.sdksetup || true
-            # The emulator can remain on the Android lock screen after its long
-            # first boot. Wake and dismiss keyguard before launching the app.
-            adb shell locksettings set-disabled true || true
-            adb shell input keyevent KEYCODE_WAKEUP
-            adb shell wm dismiss-keyguard || true
-            adb shell input keyevent 82
-            # Pixel 5 AVD renders at 832x1800; swipe within the display bounds.
-            adb shell input swipe 416 1500 416 300 300 || true
-            adb shell wm dismiss-keyguard || true
-            adb logcat -c
-            adb install -r "$(find "$GITHUB_WORKSPACE/app/build/outputs/apk/github/debug" -maxdepth 1 -type f -name '*.apk' -print -quit)"
-            adb shell am force-stop com.sam4015.multimail.debug
-            adb shell locksettings set-disabled true || true
-            adb shell input keyevent KEYCODE_WAKEUP
-            adb shell wm dismiss-keyguard || true
-            adb shell am start -W -n com.sam4015.multimail.debug/eu.faircode.email.ActivityMain
-            # Give the app's initial setup/navigation transition time to settle.
-            sleep 90
-            adb shell pidof com.sam4015.multimail.debug | grep -q '[0-9]'
-            adb logcat -d -v threadtime > artifacts/logcat.txt
-            adb shell dumpsys window > artifacts/window.txt
-            adb shell dumpsys activity activities > artifacts/activities.txt
-            adb shell dumpsys activity > artifacts/activity-diagnostics.txt
-            grep -E 'mCurrentFocus|mFocusedApp' artifacts/window.txt > artifacts/focus.txt
-            # Capture before assertions so a failed smoke test still uploads evidence.
-            adb shell screencap -p /sdcard/multimail-running.png
-            adb pull /sdcard/multimail-running.png artifacts/multimail-running.png
-            # Confirm that MultiMail is the visible foreground window, not merely
-            # a resumed activity hidden behind an Android "isn't responding" dialog.
-            grep -qE 'mCurrentFocus=.*(com[.]sam4015[.]multimail[.]debug|eu[.]faircode[.]email)' artifacts/focus.txt || { echo "::error::MultiMail is not the focused window; inspect focus.txt, window.txt and logcat.txt for emulator/System UI ANRs"; exit 1; }
-            grep -E 'mResumedActivity=.*(com[.]sam4015[.]multimail[.]debug|eu[.]faircode[.]email)|ResumedActivity:.*(com[.]sam4015[.]multimail[.]debug|eu[.]faircode[.]email)' artifacts/activities.txt
-            # Fail for app crashes/ANRs; system ANRs are diagnosed by the focus check above.
-            ! grep -E 'ANR in com[.]sam4015[.]multimail[.]debug|FATAL EXCEPTION.*(com[.]sam4015[.]multimail[.]debug|eu[.]faircode[.]email)' artifacts/logcat.txt
-            echo "MultiMail is foreground-focused and no app-specific crash/ANR was detected"
+          script: bash tools/android-smoke-test.sh
       - name: Upload emulator screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: MultiMail-emulator-screenshots
           path: artifacts/*
