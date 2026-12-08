@@ -323,7 +323,7 @@ public class ApplicationEx extends Application
         DnsHelper.init(this);
         DisconnectBlacklist.init(this);
 
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S && prefs.getBoolean("eula", false)) {
             ServiceSynchronize.watchdog(this);
             ServiceSend.watchdog(this);
         }
