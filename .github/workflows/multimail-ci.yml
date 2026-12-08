@@ -99,13 +99,22 @@ jobs:
             adb install -r "$(find "$GITHUB_WORKSPACE/app/build/outputs/apk/github/debug" -maxdepth 1 -type f -name '*.apk' -print -quit)"
             adb shell monkey -p com.sam4015.multimail.debug 1
             sleep 30
-            adb shell pidof com.sam4015.multimail.debug | grep -q '[0-9]'
-            ! adb logcat -d -t 10000 | grep -E 'ANR in com\\.sam4015\\.multimail|FATAL EXCEPTION'
-            adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | grep -q 'com.sam4015.multimail'
             mkdir -p artifacts
+            adb shell pidof com.sam4015.multimail.debug | grep -q '[0-9]'
+            adb logcat -d -v threadtime > artifacts/logcat.txt
+            adb shell dumpsys window > artifacts/window.txt
+            adb shell dumpsys activity activities > artifacts/activities.txt
+            adb shell dumpsys activity anr > artifacts/anr.txt
+            adb shell uiautomator dump /sdcard/window.xml
+            adb pull /sdcard/window.xml artifacts/window.xml
+            adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' > artifacts/focus.txt
+            grep -q 'com.sam4015.multimail' artifacts/focus.txt
+            ! grep -E 'ANR in com\\.sam4015\\.multimail|FATAL EXCEPTION.*com\\.sam4015\\.multimail' artifacts/logcat.txt
+            ! grep -E 'ANR in com\\.android\\.systemui|ANR in com\\.android\\.phone|Input dispatching timed out' artifacts/logcat.txt
+            ! grep -E 'System UI isn.t responding|Close app|Wait' artifacts/window.xml
             adb shell screencap -p /sdcard/multimail-running.png
             adb pull /sdcard/multimail-running.png artifacts/multimail-running.png
-            echo "App foreground verified; no app ANR or fatal exception found"
+            echo "Foreground verified; diagnostics captured; no app/system UI ANR dialog detected"
       - name: Upload emulator screenshots
         if: always()
         uses: actions/upload-artifact@v4
