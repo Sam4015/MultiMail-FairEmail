@@ -1,0 +1,40 @@
+name: MultiMail Android CI
+
+on:
+  push:
+    branches:
+      - multimail/**
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - name: Make Gradle executable
+        run: chmod +x gradlew
+      - name: Run unit tests
+        run: ./gradlew --no-daemon --max-workers=2 testGithubDebug
+      - name: Run lint
+        run: ./gradlew --no-daemon --max-workers=2 lintGithubDebug
+      - name: Build debug APK
+        run: ./gradlew --no-daemon --max-workers=2 assembleGithubDebug
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MultiMail-debug
+          path: app/build/outputs/apk/github/debug/*.apk
+          if-no-files-found: error
