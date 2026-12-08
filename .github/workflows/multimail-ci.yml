@@ -96,30 +96,20 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back none
           disable-animations: true
           script: |
-            set -eu
-            APK=""
-            for candidate in "$GITHUB_WORKSPACE"/app/build/outputs/apk/*/debug/*.apk; do
-              if [ -f "$candidate" ]; then APK="$candidate"; break; fi
-            done
-            if [ -z "$APK" ]; then
-              echo "Debug APK not found; listing APK output directory"
-              ls -laR "$GITHUB_WORKSPACE/app/build/outputs/apk" || true
-              exit 1
-            fi
+            APK="$(find "$GITHUB_WORKSPACE/app/build/outputs/apk" -type f -path '*/debug/*.apk' -print -quit)"
             echo "Debug APK: $APK"
+            test -n "$APK"
             adb install -r "$APK"
             adb shell monkey -p com.sam4015.multimail.debug 1
             sleep 15
             PID="$(adb shell pidof com.sam4015.multimail.debug | tr -d '\r')"
             echo "App PID: $PID"
-            test -n "$PID" || { echo "MultiMail process is not running"; exit 1; }
+            test -n "$PID"
             mkdir -p artifacts
             adb shell screencap -p /sdcard/multimail-running.png
             adb pull /sdcard/multimail-running.png artifacts/multimail-running.png
-            if adb logcat -d -t 5000 | grep -q 'FATAL EXCEPTION'; then
-              adb logcat -d -t 5000 | grep -A 40 -B 5 'FATAL EXCEPTION'
-              exit 1
-            fi
+            FATAL="$(adb logcat -d -t 5000 | grep -m 1 'FATAL EXCEPTION' || true)"
+            test -z "$FATAL"
             echo "No FATAL EXCEPTION found"
       - name: Upload emulator screenshots
         if: always()
