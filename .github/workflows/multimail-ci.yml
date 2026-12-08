@@ -9,6 +9,10 @@ on:
       - master
   workflow_dispatch:
 
+concurrency:
+  group: multimail-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
