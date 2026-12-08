@@ -97,8 +97,8 @@ jobs:
           disable-animations: true
           script: |
             set -eu
-            APK="$(find app/build/outputs/apk/github/debug -name '*.apk' -print -quit)"
-            test -n "$APK" || { echo "No debug APK found"; exit 1; }
+            APK="$(find "$GITHUB_WORKSPACE/app/build/outputs/apk" -type f -name '*.apk' -print -quit)"
+            test -n "$APK" || { echo "No debug APK found under $GITHUB_WORKSPACE/app/build/outputs/apk"; find "$GITHUB_WORKSPACE/app/build/outputs" -maxdepth 5 -type f -print || true; exit 1; }
             echo "Debug APK: $APK"
             adb install -r "$APK"
             adb shell monkey -p com.sam4015.multimail.debug 1
