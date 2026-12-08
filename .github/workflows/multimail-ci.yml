@@ -96,8 +96,17 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back none
           disable-animations: true
           script: |
-            APK="$(find app/build/outputs/apk/github/debug -name '*.apk' -print -quit)"
-            test -n "$APK"
+            APK_DIR="$GITHUB_WORKSPACE/app/build/outputs/apk/github/debug"
+            APK="$(find "$APK_DIR" -name '*.apk' -print -quit 2>/dev/null || true)"
+            if [ -z "$APK" ]; then
+              echo "Expected APK directory not found; searching all build outputs"
+              APK="$(find "$GITHUB_WORKSPACE/app/build/outputs/apk" -name '*.apk' -print -quit 2>/dev/null || true)"
+            fi
+            if [ -z "$APK" ]; then
+              echo "No APK found. Workspace: $GITHUB_WORKSPACE"
+              find "$GITHUB_WORKSPACE/app/build/outputs" -maxdepth 5 -type f -print 2>/dev/null || true
+              exit 1
+            fi
             APP_ID="$(find "$ANDROID_HOME/build-tools" -name aapt -type f | sort -V | tail -n 1 | xargs -r -I{} {} dump badging "$APK" | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p")"
             test -n "$APP_ID"
             echo "Smoke testing package: $APP_ID"
