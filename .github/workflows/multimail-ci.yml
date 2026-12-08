@@ -91,9 +91,9 @@ jobs:
           api-level: 34
           target: default
           arch: x86_64
-          profile: pixel_2
+          profile: pixel_5
           emulator-boot-timeout: 900
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -no-sim -camera-back none
+          emulator-options: -no-window -gpu swiftshader_indirect -memory 4096 -noaudio -no-boot-anim -no-snapshot -no-sim -camera-back none
           disable-animations: true
           script: |
             mkdir -p artifacts
@@ -101,7 +101,8 @@ jobs:
             adb logcat -c
             adb install -r "$(find "$GITHUB_WORKSPACE/app/build/outputs/apk/github/debug" -maxdepth 1 -type f -name '*.apk' -print -quit)"
             adb shell monkey -p com.sam4015.multimail.debug 1
-            sleep 45
+            # Allow the larger virtual device and Android System UI to settle before validation.
+            sleep 60
             adb shell pidof com.sam4015.multimail.debug | grep -q '[0-9]'
             adb logcat -d -v threadtime > artifacts/logcat.txt
             adb shell dumpsys window > artifacts/window.txt
