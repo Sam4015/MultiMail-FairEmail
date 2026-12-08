@@ -3,7 +3,7 @@ plugins {
     id 'de.undercouch.download'
 }
 
-def getVersionCode = { -> return 2343 }
+def getVersionCode = { -> return 2344 }
 def getRevision = { -> return "a" }
 def getReleaseName = { -> return "Elopteryx" }
 // https://en.wikipedia.org/wiki/List_of_dinosaur_genera
@@ -218,7 +218,7 @@ android {
             buildConfigField "String", "PRO_FEATURES_URI", "\"https://email.faircode.eu/donate/\""
             buildConfigField "String", "CHANGELOG", "\"https://github.com/Sam4015/MultiMail-FairEmail/releases/\""
             buildConfigField "String", "GITHUB_LATEST_API", "\"https://api.github.com/repos/Sam4015/MultiMail-FairEmail/releases/latest\""
-            buildConfigField "String", "GITHUB_LATEST_URI", "\"https://github.com/M66B/FairEmail/releases\""
+            buildConfigField "String", "GITHUB_LATEST_URI", "\"https://github.com/Sam4015/MultiMail-FairEmail/releases\""
             buildConfigField "String", "BITBUCKET_DOWNLOADS_API", "\"https://api.bitbucket.org/2.0/repositories/M66B/fairemail-test/downloads\""
             buildConfigField "String", "BITBUCKET_DOWNLOADS_URI", "\"https://bitbucket.org/M66B/fairemail-test/downloads/\""
             buildConfigField "String", "ANNOUNCEMENT_URI", "\"\""
@@ -245,7 +245,7 @@ android {
             buildConfigField "String", "PRO_FEATURES_URI", "\"https://email.faircode.eu/donate/\""
             buildConfigField "String", "CHANGELOG", "\"https://github.com/M66B/FairEmail/releases/\""
             buildConfigField "String", "GITHUB_LATEST_API", "\"https://api.github.com/repos/M66B/FairEmail/releases/latest\""
-            buildConfigField "String", "GITHUB_LATEST_URI", "\"https://github.com/M66B/FairEmail/releases\""
+            buildConfigField "String", "GITHUB_LATEST_URI", "\"https://github.com/Sam4015/MultiMail-FairEmail/releases\""
             buildConfigField "String", "BITBUCKET_DOWNLOADS_API", "\"https://api.bitbucket.org/2.0/repositories/M66B/fairemail-test/downloads\""
             buildConfigField "String", "BITBUCKET_DOWNLOADS_URI", "\"https://bitbucket.org/M66B/fairemail-test/downloads/\""
             buildConfigField "String", "ANNOUNCEMENT_URI", "\"\""
@@ -280,7 +280,7 @@ android {
             buildConfigField "String", "PRO_FEATURES_URI", "\"https://email.faircode.eu/donate/\""
             buildConfigField "String", "CHANGELOG", "\"https://github.com/M66B/FairEmail/releases/\""
             buildConfigField "String", "GITHUB_LATEST_API", "\"https://api.github.com/repos/M66B/FairEmail/releases/latest\""
-            buildConfigField "String", "GITHUB_LATEST_URI", "\"https://github.com/M66B/FairEmail/releases\""
+            buildConfigField "String", "GITHUB_LATEST_URI", "\"https://github.com/Sam4015/MultiMail-FairEmail/releases\""
             buildConfigField "String", "BITBUCKET_DOWNLOADS_API", "\"https://api.bitbucket.org/2.0/repositories/M66B/fairemail-test/downloads\""
             buildConfigField "String", "BITBUCKET_DOWNLOADS_URI", "\"https://bitbucket.org/M66B/fairemail-test/downloads/\""
             buildConfigField "String", "ANNOUNCEMENT_URI", "\"\""
@@ -396,12 +396,12 @@ preBuild.dependsOn copyChangelog
 
 tasks.register('updateFAQ', Exec) {
     workingDir "${rootDir}"
-    commandLine 'sh', '-c', 'pandoc --standalone --metadata=title="FairEmail - support" --variable=title="" --columns=10000 -M document-css=false --metadata-file FAQ.yaml FAQ.md -o index.html'
+    commandLine 'sh', '-c', 'pandoc --standalone --metadata=title="MultiMail - support" --variable=title="" --columns=10000 -M document-css=false --metadata-file FAQ.yaml FAQ.md -o index.html'
 }
 
 tasks.register('updatePrivacy', Exec) {
     workingDir "${rootDir}"
-    commandLine 'sh', '-c', 'pandoc --standalone --metadata title="FairEmail - privacy" --variable=title="FairEmail" --columns=10000 -M document-css=false --metadata-file privacy/privacy.yaml PRIVACY.md -o privacy/index.html'
+    commandLine 'sh', '-c', 'pandoc --standalone --metadata title="MultiMail - privacy" --variable=title="FairEmail" --columns=10000 -M document-css=false --metadata-file privacy/privacy.yaml PRIVACY.md -o privacy/index.html'
 }
 
 tasks.register('downloadCrowdin', Exec) {
@@ -451,18 +451,18 @@ tasks.register('extractSignature', Exec) {
     workingDir "${rootDir}"
     // sudo apt install apksigcopier
     commandLine 'sh', '-c', 'mkdir -p metadata/eu.faircode.email/signatures/' + getVersionCode() + ' &&' +
-            'apksigcopier extract --v1-only=auto app/build/outputs/apk/fdroid/release/FairEmail-v1.' + getVersionCode() + getRevision() + '-fdroid-release.apk metadata/eu.faircode.email/signatures/' + getVersionCode()
+            'apksigcopier extract --v1-only=auto app/build/outputs/apk/fdroid/release/MultiMail-v1.' + getVersionCode() + getRevision() + '-fdroid-release.apk metadata/eu.faircode.email/signatures/' + getVersionCode()
 }
 
 tasks.register('upload', Exec) {
     // ./gradlew upload -Ptarget=play-preview
-    println "\nhttps://bitbucket.org/M66B/fairemail-test/downloads/FairEmail-v1." + getVersionCode() + getRevision() + "-" + target + "-release.apk\n"
+    println "\nhttps://bitbucket.org/M66B/fairemail-test/downloads/MultiMail-v1." + getVersionCode() + getRevision() + "-" + target + "-release.apk\n"
     workingDir "${rootDir}/app/build"
     commandLine 'curl',
             '-o', '/dev/null',
             '-X', 'POST', "https://M66B:" + localProperties.getProperty("bb.pwd", "") + "@api.bitbucket.org/2.0/repositories/M66B/fairemail-test/downloads",
-            '--form', "files=@${rootDir}/app/build/outputs/apk/" + target.split('-')[0] + "/release/FairEmail-v1." + getVersionCode() + getRevision() + "-" + target.split('-')[0] + "-release.apk;" +
-            "filename=FairEmail-v1." + getVersionCode() + getRevision() + "-" + target + "-release.apk"
+            '--form', "files=@${rootDir}/app/build/outputs/apk/" + target.split('-')[0] + "/release/MultiMail-v1." + getVersionCode() + getRevision() + "-" + target.split('-')[0] + "-release.apk;" +
+            "filename=MultiMail-v1." + getVersionCode() + getRevision() + "-" + target + "-release.apk"
 }
 
 configurations.configureEach {
