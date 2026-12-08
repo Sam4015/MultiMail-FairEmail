@@ -96,21 +96,15 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back none
           disable-animations: true
           script: |
-            APK="$(find "$GITHUB_WORKSPACE/app/build/outputs/apk" -type f -path '*/debug/*.apk' -print -quit)"
-            echo "Debug APK: $APK"
-            test -n "$APK"
-            adb install -r "$APK"
+            adb install -r "$GITHUB_WORKSPACE/app/build/outputs/apk/github/debug/app-github-debug.apk"
             adb shell monkey -p com.sam4015.multimail.debug 1
             sleep 15
-            PID="$(adb shell pidof com.sam4015.multimail.debug | tr -d '\r')"
-            echo "App PID: $PID"
-            test -n "$PID"
+            adb shell pidof com.sam4015.multimail.debug | grep -q '[0-9]'
             mkdir -p artifacts
             adb shell screencap -p /sdcard/multimail-running.png
             adb pull /sdcard/multimail-running.png artifacts/multimail-running.png
-            FATAL="$(adb logcat -d -t 5000 | grep -m 1 'FATAL EXCEPTION' || true)"
-            test -z "$FATAL"
-            echo "No FATAL EXCEPTION found"
+            ! adb logcat -d -t 5000 | grep -q 'FATAL EXCEPTION'
+            echo "App launch verified; no FATAL EXCEPTION found"
       - name: Upload emulator screenshots
         if: always()
         uses: actions/upload-artifact@v4
