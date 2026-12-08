@@ -104,9 +104,18 @@ jobs:
             adb shell settings put secure user_setup_complete 1
             adb shell pm disable-user --user 0 com.android.sdksetup || true
             adb shell am force-stop com.android.sdksetup || true
+            # The emulator can remain on the Android lock screen after its long
+            # first boot. Wake and dismiss keyguard before launching the app.
+            adb shell input keyevent KEYCODE_WAKEUP
+            adb shell wm dismiss-keyguard || true
+            adb shell input keyevent 82
+            adb shell input swipe 540 1800 540 500 250 || true
+            adb shell wm dismiss-keyguard || true
             adb logcat -c
             adb install -r "$(find "$GITHUB_WORKSPACE/app/build/outputs/apk/github/debug" -maxdepth 1 -type f -name '*.apk' -print -quit)"
             adb shell am force-stop com.sam4015.multimail.debug
+            adb shell input keyevent KEYCODE_WAKEUP
+            adb shell wm dismiss-keyguard || true
             adb shell am start -W -n com.sam4015.multimail.debug/eu.faircode.email.ActivityMain
             # Give the app's initial setup/navigation transition time to settle.
             sleep 90
