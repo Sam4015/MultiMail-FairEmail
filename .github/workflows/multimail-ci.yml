@@ -36,6 +36,24 @@ jobs:
         run: ./gradlew --no-daemon --max-workers=2 lintGithubDebug
       - name: Build debug APK
         run: ./gradlew --no-daemon --max-workers=2 assembleGithubDebug
+      - name: Smoke test on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: |
+            APK="$(find app/build/outputs/apk/github/debug -name '*.apk' -print -quit)"
+            test -n "$APK"
+            adb install "$APK"
+            adb shell monkey -p com.multimail.android.debug 1
+            sleep 15
+            adb shell pidof com.multimail.android.debug
+            if adb logcat -d -t 5000 | grep -q "FATAL EXCEPTION"; then
+              adb logcat -d -t 5000 | grep -A 30 -B 5 "FATAL EXCEPTION"
+              exit 1
+            fi
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
