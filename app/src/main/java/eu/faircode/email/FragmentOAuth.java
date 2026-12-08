@@ -476,9 +476,31 @@ public class FragmentOAuth extends FragmentBase {
 
             String clientId = oauth.clientId;
             Uri redirectUri = Uri.parse(oauth.redirectUri);
-            if ("gmail".equals(id) && BuildConfig.DEBUG && false) {
-                clientId = "803253368361-hr8kelm53hqodj7c6brdjeb2ctn5jg3p.apps.googleusercontent.com";
-                redirectUri = Uri.parse("eu.faircode.email.debug:/");
+
+            // MultiMail uses its own OAuth registrations and application identity.
+            if ("gmail".equals(id) && !TextUtils.isEmpty(BuildConfig.GOOGLE_OAUTH_CLIENT_ID)) {
+                clientId = BuildConfig.GOOGLE_OAUTH_CLIENT_ID;
+                String suffix = ".apps.googleusercontent.com";
+                int end = clientId.indexOf(suffix);
+                if (end > 0)
+                    redirectUri = Uri.parse("com.googleusercontent.apps." +
+                            clientId.substring(0, end) + ":/oauth2redirect");
+            } else if (("office365".equals(id) ||
+                    "office365pcke".equals(id) ||
+                    "outlookgraph".equals(id) ||
+                    "outlook".equals(id)) &&
+                    !TextUtils.isEmpty(BuildConfig.MICROSOFT_OAUTH_CLIENT_ID)) {
+                clientId = BuildConfig.MICROSOFT_OAUTH_CLIENT_ID;
+                redirectUri = Uri.parse(BuildConfig.APPLICATION_ID.replace(".debug", "") +
+                        ":/oauth2redirect");
+            } else if ("yandex".equals(id) &&
+                    !TextUtils.isEmpty(BuildConfig.YANDEX_OAUTH_CLIENT_ID)) {
+                clientId = BuildConfig.YANDEX_OAUTH_CLIENT_ID;
+                redirectUri = Uri.parse(BuildConfig.APPLICATION_ID.replace(".debug", "") +
+                        ":/oauth2redirect");
+            } else if ("mailru".equals(id) &&
+                    !TextUtils.isEmpty(BuildConfig.MAILRU_OAUTH_CLIENT_ID)) {
+                clientId = BuildConfig.MAILRU_OAUTH_CLIENT_ID;
             }
 
             // https://openid.net/specs/openid-connect-core-1_0.html#AuthRequest
