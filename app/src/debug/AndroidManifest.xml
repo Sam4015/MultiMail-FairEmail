@@ -600,6 +600,12 @@
 
                 <data android:scheme="${namespace}" />
             </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="eu.faircode.email" />
+            </intent-filter>
 
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -610,6 +616,12 @@
                 <data
                     android:host="auth"
                     android:scheme="msauth.${namespace}" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:host="auth" android:scheme="msauth.eu.faircode.email" />
             </intent-filter>
 
             <intent-filter>
@@ -622,6 +634,12 @@
                     android:host="${namespace}"
                     android:path="/xSLzBBuLJunOQPB89rtzM54FXx4="
                     android:scheme="msauth" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:host="eu.faircode.email" android:path="/xSLzBBuLJunOQPB89rtzM54FXx4=" android:scheme="msauth" />
             </intent-filter>
         </activity>
 
