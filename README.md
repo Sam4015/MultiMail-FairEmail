@@ -1,5 +1,3 @@
-<img src="https://github.com/M66B/FairEmail/raw/master/images/banner7_long.png" />
-
 <p align="center">
 	<a href="#downloads">Downloads</a> &bull;
 	<a href="#privacy">Privacy</a> &bull;
@@ -21,9 +19,9 @@
 
 MultiMail retains the original FairEmail IMAP/SMTP email engine and is intended to work with virtually all standard email providers, including Gmail, Outlook and Yahoo!.
 
-FairEmail might be for you if you value your privacy.
+MultiMail is designed for people who value privacy and control over their email.
 
-*FairEmail is an email client only, so you need to bring your own email address.*
+*MultiMail is an email client only, so you need to bring your own email address.*
 
 *FairEmail does not support non-standard protocols, like Microsoft Exchange Web Services and Microsoft ActiveSync.*
 
@@ -46,7 +44,7 @@ FairEmail might be for you if you value your privacy.
 * Material design (including dark/black theme)
 * Maintained and supported
 
-This app is deliberately minimalistic by design, so you can concentrate on reading and writing messages.
+MultiMail keeps the original FairEmail mail engine and security model while introducing a refreshed, more comfortable interface for reading and writing messages.
 
 This app starts a foreground service with a low-priority status bar notification to make sure you'll never miss new emails.
 
