@@ -9,17 +9,17 @@
 
 <img align="right" src="https://raw.githubusercontent.com/M66B/FairEmail/master/app/src/main/res/mipmap-hdpi/ic_launcher.png">
 
-<sup>Provided by [FairCode B.V.](https://www.faircode.eu/)</sup>
+<sup>MultiMail is a community fork of [FairEmail](https://github.com/M66B/FairEmail), originally created by Marcel Bokhorst.</sup>
 
-# FairEmail
+# MultiMail
 
-[![GitHub](https://img.shields.io/github/license/M66B/FairEmail.svg)](https://github.com/M66B/FairEmail/blob/master/LICENSE)
-[![GitHub release](https://img.shields.io/github/release/M66B/FairEmail.svg)](https://github.com/M66B/FairEmail/releases/latest)
-[![GitHub commits since tagged version](https://img.shields.io/github/commits-since/M66B/FairEmail/0.1.svg?logo=github)](https://github.com/M66B/FairEmail/commits/)
+[![License](https://img.shields.io/github/license/Sam4015/MultiMail-FairEmail.svg)](LICENSE)
+[![GitHub release](https://img.shields.io/github/v/release/Sam4015/MultiMail-FairEmail)](https://github.com/Sam4015/MultiMail-FairEmail/releases/latest)
+[![GitHub commits](https://img.shields.io/github/commits-since/Sam4015/MultiMail-FairEmail/0.1.svg?logo=github)](https://github.com/Sam4015/MultiMail-FairEmail/commits/)
 
 *Fully featured, open source, privacy oriented email app for Android*
 
-FairEmail is easy to set up and works with virtually all email providers, including Gmail, Outlook and Yahoo!
+MultiMail retains the original FairEmail IMAP/SMTP email engine and is intended to work with virtually all standard email providers, including Gmail, Outlook and Yahoo!.
 
 FairEmail might be for you if you value your privacy.
 
@@ -77,7 +77,7 @@ This app starts a foreground service with a low-priority status bar notification
 * No analytics and no tracking
 * Optional [Android backup](https://developer.android.com/guide/topics/data/backup)
 * No [Firebase Cloud Messaging](https://firebase.google.com/docs/cloud-messaging)
-* FairEmail is an original work, not a fork or a clone
+* MultiMail is a derivative work based on FairEmail
 
 ## Efficient
 
@@ -221,6 +221,10 @@ Online translations are supported by:
 [![Crowdin logo](/images/localization-at-white-rounded-bordered@1x.png)](https://crowdin.com/project/open-source-email)
 
 ## License
+
+MultiMail is a derivative work of FairEmail by Marcel Bokhorst and is distributed under the GNU General Public License v3.0. Original copyright notices, attribution, and third-party license notices are retained. The complete corresponding source code is available in this repository.
+
+Upstream project: https://github.com/M66B/FairEmail
 
 Copyright &copy; 2018-2026 Marcel Bokhorst. All rights reserved.
 
