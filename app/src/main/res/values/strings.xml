@@ -1,9 +1,9 @@
 <resources>
-    <string name="app_name" translatable="false">FairEmail</string>
+    <string name="app_name" translatable="false">MultiMail</string>
     <string name="app_copyright" translatable="false">Copyright &#x24B8; 2018–2026 by M. Bokhorst</string>
-    <string name="app_search">FairEmail search</string>
+    <string name="app_search">MultiMail search</string>
     <string name="app_send_self">Send to self</string>
-    <string name="app_answer" translatable="false">FairEmail template</string>
+    <string name="app_answer" translatable="false">MultiMail template</string>
     <string name="app_changelog">Changelog</string>
     <string name="app_welcome">FairEmail is an open source email app focused on privacy and security. For this reason some features might work differently from what you are used to.</string>
     <string name="app_limitations">For example, messages are reformatted by default to remove unsafe elements and to improve readability, and opening links needs to be confirmed for safety. Both can be disabled if desired.</string>
