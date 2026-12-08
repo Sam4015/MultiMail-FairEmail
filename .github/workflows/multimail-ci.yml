@@ -114,10 +114,7 @@ jobs:
             adb pull /sdcard/multimail-running.png artifacts/multimail-running.png
             # Confirm that MultiMail is the visible foreground window, not merely
             # a resumed activity hidden behind an Android "isn't responding" dialog.
-            if ! grep -E 'mCurrentFocus=.*(com[.]sam4015[.]multimail[.]debug|eu[.]faircode[.]email)' artifacts/focus.txt; then
-              echo "::error::MultiMail is not the focused window; inspect focus.txt, window.txt and logcat.txt for emulator/System UI ANRs"
-              exit 1
-            fi
+            grep -qE 'mCurrentFocus=.*(com[.]sam4015[.]multimail[.]debug|eu[.]faircode[.]email)' artifacts/focus.txt || { echo "::error::MultiMail is not the focused window; inspect focus.txt, window.txt and logcat.txt for emulator/System UI ANRs"; exit 1; }
             grep -E 'mResumedActivity=.*(com[.]sam4015[.]multimail[.]debug|eu[.]faircode[.]email)|ResumedActivity:.*(com[.]sam4015[.]multimail[.]debug|eu[.]faircode[.]email)' artifacts/activities.txt
             # Fail for app crashes/ANRs; system ANRs are diagnosed by the focus check above.
             ! grep -E 'ANR in com[.]sam4015[.]multimail[.]debug|FATAL EXCEPTION.*(com[.]sam4015[.]multimail[.]debug|eu[.]faircode[.]email)' artifacts/logcat.txt
