@@ -2,7 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- https://material.io/resources/color/ -->
 
-    <color name="splashBackground">#3346b3</color>
+    <color name="splashBackground">#365CF5</color>
 
     <color name="colorDebug">#bc3f3f</color>
 
@@ -27,17 +27,17 @@
     <color name="colorWidgetBackground">#7f000000</color>
     <color name="colorWidgetRead">#ddd</color>
 
-    <color name="lightColorItemSelected">#e7ebfa</color>
-    <color name="lightColorSeparator">#dce2f0</color>
-    <color name="lightColorThumb">#c4cce0</color>
+    <color name="lightColorItemSelected">#E9EEFF</color>
+    <color name="lightColorSeparator">#E5EAF5</color>
+    <color name="lightColorThumb">#B8C5E8</color>
     <color name="lightColorWarning">#ffff4f00</color>
 
     <color name="lightColorDrawerScrim">#99000000</color>
     <color name="lightColorDrawerText">#172033</color>
-    <color name="lightColorDrawerBackground">#f5f7ff</color>
+    <color name="lightColorDrawerBackground">#F7F8FC</color>
 
-    <color name="lightColorCardBackground">#fff</color>
-    <color name="lightColorBackground_cards">#f3f5fc</color>
+    <color name="lightColorCardBackground">#FFFFFF</color>
+    <color name="lightColorBackground_cards">#F2F5FC</color>
     <!-- Cosmic Latte -->
     <color name="lightColorBackground_cards_beige">#fff8e7</color>
 
@@ -47,26 +47,26 @@
 
     <color name="whiteActionForegroundDisabled">#aaa</color>
 
-    <color name="darkColorItemSelected">#35415e</color>
-    <color name="darkColorSeparator">#35415e</color>
+    <color name="darkColorItemSelected">#26385F</color>
+    <color name="darkColorSeparator">#2B3853</color>
     <color name="darkColorThumb">#46516d</color>
     <color name="darkColorWarning">#ffffae42</color>
 
     <color name="darkColorDrawerScrim">#997f7f7f</color>
     <color name="darkColorDrawerText">#f3f5fa</color>
-    <color name="darkColorDrawerBackground">#151b2b</color>
+    <color name="darkColorDrawerBackground">#111827</color>
 
-    <color name="darkColorCardBackground">#202a40</color>
+    <color name="darkColorCardBackground">#1B263B</color>
 
     <color name="darkActionForeground">#fff</color>
     <color name="darkActionForegroundDisabled">#666</color>
     <color name="darkActionBackground">#444</color>
 
     <!-- Light blue 600 / Amber 600 -->
-    <color name="lightBluePrimary">#4056d6</color>
-    <color name="lightBluePrimaryDark">#26358e</color>
-    <color name="lightAmberAccent">#0d9488</color>
-    <color name="lightAmberAccentDark">#0f766e</color>
+    <color name="lightBluePrimary">#365CF5</color>
+    <color name="lightBluePrimaryDark">#2443C7</color>
+    <color name="lightAmberAccent">#0F9D8A</color>
+    <color name="lightAmberAccentDark">#087F70</color>
 
     <!-- Amber 600 / Light blue 600 -->
     <color name="lightAmberPrimary">#ffb300</color>
@@ -94,9 +94,9 @@
     <color name="lightRedAccent">#e53935</color>
 
     <!-- Light blue 900 / Amber 600 -->
-    <color name="darkBluePrimary">#243b82</color>
-    <color name="darkBluePrimaryDark">#152554</color>
-    <color name="darkAmberAccent">#5eead4</color>
+    <color name="darkBluePrimary">#2946A8</color>
+    <color name="darkBluePrimaryDark">#1B2F70</color>
+    <color name="darkAmberAccent">#5EDBC8</color>
 
     <!-- Amber 900 / Light blue 300-->
     <color name="darkAmberPrimary">#ff6f00</color>
