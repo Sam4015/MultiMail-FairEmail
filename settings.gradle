@@ -19,7 +19,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "email"
+rootProject.name = "MultiMail"
 
 include ':app', ':colorpicker', ':openpgp-api'
 project(':colorpicker').projectDir = new File('colorpicker')
