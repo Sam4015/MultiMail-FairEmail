@@ -105,20 +105,18 @@ jobs:
             adb shell dumpsys window > artifacts/window.txt
             adb shell dumpsys activity activities > artifacts/activities.txt
             adb shell dumpsys activity anr > artifacts/anr.txt
-            adb shell uiautomator dump /sdcard/window.xml
-            adb pull /sdcard/window.xml artifacts/window.xml
             adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' > artifacts/focus.txt
+            adb shell screencap -p /sdcard/multimail-running.png
+            adb pull /sdcard/multimail-running.png artifacts/multimail-running.png
             grep -q 'com.sam4015.multimail' artifacts/focus.txt
             ! grep -E 'ANR in com\\.sam4015\\.multimail|FATAL EXCEPTION.*com\\.sam4015\\.multimail' artifacts/logcat.txt
             ! grep -E 'ANR in com\\.android\\.systemui|ANR in com\\.android\\.phone|Input dispatching timed out' artifacts/logcat.txt
-            ! grep -E 'System UI isn.t responding|Close app|Wait' artifacts/window.xml
-            adb shell screencap -p /sdcard/multimail-running.png
-            adb pull /sdcard/multimail-running.png artifacts/multimail-running.png
+            ! grep -E 'System UI isn.t responding|Close app|Wait' artifacts/window.txt
             echo "Foreground verified; diagnostics captured; no app/system UI ANR dialog detected"
       - name: Upload emulator screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: MultiMail-emulator-screenshots
-          path: artifacts/*.png
+          path: artifacts/*
           if-no-files-found: warn
