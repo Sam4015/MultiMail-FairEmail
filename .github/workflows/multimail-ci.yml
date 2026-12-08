@@ -93,10 +93,13 @@ jobs:
           script: |
             APK="$(find app/build/outputs/apk/github/debug -name '*.apk' -print -quit)"
             test -n "$APK"
+            APP_ID="$(find "$ANDROID_HOME/build-tools" -name aapt -type f | sort -V | tail -n 1 | xargs -r -I{} {} dump badging "$APK" | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p")"
+            test -n "$APP_ID"
+            echo "Smoke testing package: $APP_ID"
             adb install "$APK"
-            adb shell monkey -p com.sam4015.multimail.debug 1
+            adb shell monkey -p "$APP_ID" 1
             sleep 15
-            adb shell pidof com.sam4015.multimail.debug
+            adb shell pidof "$APP_ID"
             if adb logcat -d -t 5000 | grep -q "FATAL EXCEPTION"; then
               adb logcat -d -t 5000 | grep -A 30 -B 5 "FATAL EXCEPTION"
               exit 1
