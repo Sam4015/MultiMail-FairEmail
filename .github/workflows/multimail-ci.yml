@@ -96,37 +96,24 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back none
           disable-animations: true
           script: |
-            python3 - <<'PY'
-            import glob, os, subprocess, sys, time
-            workspace = os.environ["GITHUB_WORKSPACE"]
-            apks = glob.glob(os.path.join(workspace, "app/build/outputs/apk/github/debug", "*.apk"))
-            if not apks:
-                sys.exit("No debug APK found")
-            apk = apks[0]
-            print("Debug APK:", apk, flush=True)
-            for attempt in range(60):
-                result = subprocess.run(["adb", "get-state"], capture_output=True, text=True)
-                if result.returncode == 0 and result.stdout.strip() == "device":
-                    break
-                time.sleep(2)
-            else:
-                sys.exit("ADB device did not become ready")
-            subprocess.run(["adb", "install", "-r", apk], check=True)
-            subprocess.run(["adb", "shell", "monkey", "-p", "com.sam4015.multimail.debug", "1"], check=True)
-            time.sleep(15)
-            pid = subprocess.run(["adb", "shell", "pidof", "com.sam4015.multimail.debug"], capture_output=True, text=True)
-            print("App PID:", pid.stdout.strip(), flush=True)
-            if pid.returncode != 0 or not pid.stdout.strip():
-                sys.exit("MultiMail process is not running")
-            os.makedirs(os.path.join(workspace, "artifacts"), exist_ok=True)
-            subprocess.run(["adb", "shell", "screencap", "-p", "/sdcard/multimail-running.png"], check=True)
-            subprocess.run(["adb", "pull", "/sdcard/multimail-running.png", os.path.join(workspace, "artifacts", "multimail-running.png")], check=True)
-            logs = subprocess.run(["adb", "logcat", "-d", "-t", "5000"], capture_output=True, text=True).stdout
-            fatal = logs.find("FATAL EXCEPTION")
-            print(logs[max(0, fatal-500):fatal+3000] if fatal >= 0 else "No FATAL EXCEPTION found", flush=True)
-            if fatal >= 0:
-                sys.exit("Fatal exception detected")
-            PY
+            set -eu
+            APK="$(find app/build/outputs/apk/github/debug -name '*.apk' -print -quit)"
+            test -n "$APK" || { echo "No debug APK found"; exit 1; }
+            echo "Debug APK: $APK"
+            adb install -r "$APK"
+            adb shell monkey -p com.sam4015.multimail.debug 1
+            sleep 15
+            PID="$(adb shell pidof com.sam4015.multimail.debug | tr -d '\r')"
+            echo "App PID: $PID"
+            test -n "$PID" || { echo "MultiMail process is not running"; exit 1; }
+            mkdir -p artifacts
+            adb shell screencap -p /sdcard/multimail-running.png
+            adb pull /sdcard/multimail-running.png artifacts/multimail-running.png
+            if adb logcat -d -t 5000 | grep -q 'FATAL EXCEPTION'; then
+              adb logcat -d -t 5000 | grep -A 40 -B 5 'FATAL EXCEPTION'
+              exit 1
+            fi
+            echo "No FATAL EXCEPTION found"
       - name: Upload emulator screenshots
         if: always()
         uses: actions/upload-artifact@v4
