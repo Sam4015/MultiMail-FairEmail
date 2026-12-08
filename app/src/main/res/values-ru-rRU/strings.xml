@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_search">Поиск по FairEmail</string>
+    <string name="app_search">Поиск по MultiMail</string>
     <string name="app_send_self">Отправить себе</string>
     <string name="app_changelog">Список изменений</string>
-    <string name="app_welcome">FairEmail — это почтовое приложение с открытым исходным кодом, ориентированное на конфиденциальность и безопасность. По этой причине некоторые функции могут работать не так, как вы привыкли.</string>
+    <string name="app_welcome">MultiMail — это почтовое приложение с открытым исходным кодом, ориентированное на конфиденциальность и безопасность. По этой причине некоторые функции могут работать не так, как вы привыкли.</string>
     <string name="app_limitations">Например, по умолчанию сообщения переформатируются для удаления небезопасных элементов и улучшения читаемости, а открытие ссылок, также в целях безопасности, нужно подтверждать. Обе функции отключаемы.</string>
     <string name="app_unsupported">Ошибки в версии Android этого конкретного устройства вызывают сбои</string>
     <string name="app_data_loss">Могут быть утеряны все данные</string>
@@ -192,10 +192,10 @@
     <string name="title_setup_quick">Быстрая настройка</string>
     <string name="title_setup_intro">Настройте учётную запись всего за три шага и сможете отправлять и получать письма</string>
     <string name="title_setup_simple">Нет необходимости менять другие параметры</string>
-    <string name="title_setup_issue">FairEmail был разработан для того, чтобы помочь вам защитить вашу конфиденциальность и представляет буквально тысячи часов работы. Если у вас возникли проблемы, пожалуйста, свяжитесь со мной для поддержки перед тем, как оставлять плохие отзывы. Я рад помочь!</string>
-    <string name="title_setup_analytics">FairEmail не показывает рекламу, не отслеживает и не анализирует ваше поведение.</string>
+    <string name="title_setup_issue">MultiMail был разработан для того, чтобы помочь вам защитить вашу конфиденциальность и представляет буквально тысячи часов работы. Если у вас возникли проблемы, пожалуйста, свяжитесь со мной для поддержки перед тем, как оставлять плохие отзывы. Я рад помочь!</string>
+    <string name="title_setup_analytics">MultiMail не показывает рекламу, не отслеживает и не анализирует ваше поведение.</string>
     <string name="title_setup_quick_accounts">Добавить или изменить учётные записи</string>
-    <string name="title_setup_quick_support">Некоторые провайдеры затрудняют добавление учётной записи. Пожалуйста, не обвиняйте в этом FairEmail, а попросите поддержку.</string>
+    <string name="title_setup_quick_support">Некоторые провайдеры затрудняют добавление учётной записи. Пожалуйста, не обвиняйте в этом MultiMail, а попросите поддержку.</string>
     <string name="title_setup_quick_hint">Введённый адрес электронной почты используется для запроса почтового сервера и autoconfig.thunderbird.net для получения сведений о конфигурации</string>
     <string name="title_setup_quick_patience">Пожалуйста, будьте терпеливы&#8230;</string>
     <string name="title_setup_quick_imap">IMAP-сервер для получения сообщений</string>
@@ -223,7 +223,7 @@
     <string name="title_setup_oauth_permission">Провайдер электронной почты одобрил OAuth только для официальных версий приложения из Play Store и GitHub</string>
     <string name="title_setup_gmail_support">Авторизация учётных записей Google будет работать только в официальных версиях из Play Store и GitHub, так как Android проверяет подпись приложения</string>
     <string name="title_setup_gmail_rationale">Пожалуйста, предоставьте разрешения для выбора учётной записи и чтения вашего имени</string>
-    <string name="title_setup_gmail_permissions">Google запросит разрешения на чтение (отображение ваших сообщений), создание (сохранение черновиков сообщений), отправку и безвозвратное удаление всей вашей электронной почты. FairEmail никогда не удалит ваши сообщения без вашего явного согласия. Доступ к вашим сообщениям имеете только вы и никто другой.</string>
+    <string name="title_setup_gmail_permissions">Google запросит разрешения на чтение (отображение ваших сообщений), создание (сохранение черновиков сообщений), отправку и безвозвратное удаление всей вашей электронной почты. MultiMail никогда не удалит ваши сообщения без вашего явного согласия. Доступ к вашим сообщениям имеете только вы и никто другой.</string>
     <string name="title_setup_gmail_login">Если в Chrome выполнен вход в учётную запись, новую учётную запись можно добавить только через Android. Этого можно избежать, выйдя из учётной записи в Chrome через его настройки синхронизации.</string>
     <string name="title_setup_gmail_max">В случае появления сообщения об ошибке \"Вы вошли в максимальное количество учётных записей\", необходимр выйти в браузере из всех учётных записей Google.</string>
     <string name="title_setup_outlook_hint">При использовании псевдонима адреса следует воспользоваться мастером Office 365.</string>
@@ -823,7 +823,7 @@
     </string>
     <string name="title_advanced_power_menu">Добавить действия в меню питания Android</string>
     <string name="title_advanced_send_self">Добавить \"Отправить себе\" в меню Android</string>
-    <string name="title_advanced_external_search">Добавить \"Поиск в FairEmail\" в меню выделенного текста Android</string>
+    <string name="title_advanced_external_search">Добавить \"Поиск в MultiMail\" в меню выделенного текста Android</string>
     <string name="title_advanced_sort_answers">Сортировать шаблоны ответов по частоте использования</string>
     <string name="title_advanced_shortcuts">Показывать часто используемые контакты в меню \"Поделиться\" Android</string>
     <string name="title_advanced_ical_tentative">Сохранять полученные приглашения как предварительные</string>
@@ -867,7 +867,7 @@
     <string name="title_advanced_ai_input_reply">Введите текст ответного сообщения</string>
     <string name="title_advanced_entered_text">Введённый текст</string>
     <string name="title_advanced_sdcard">Я хочу использовать SD-карту</string>
-    <string name="title_advanced_watchdog">Регулярно проверять, активен ли FairEmail</string>
+    <string name="title_advanced_watchdog">Регулярно проверять, активен ли MultiMail</string>
     <string name="title_advanced_updates">Проверять обновления на GitHub</string>
     <string name="title_advanced_check_weekly">Еженедельная проверка вместо ежедневной</string>
     <string name="title_advanced_beta">Проверять тестовые версии на BitBucket</string>
@@ -1165,7 +1165,7 @@
     <string name="title_service_protocol">Пожалуйста, дважды проверьте протокол (SSL/TLS или STARTTLS)</string>
     <string name="title_service_error10">Эта учётная запись должна быть повторно аутентифицирована, что можно сделать с помощью мастер быстрой настройки</string>
     <string name="title_certificate_error">
-        В соответствии с правилами Google Play Store, поддержка небезопасных подключений к почтовым серверам с проблемами сертификатов для версии FairEmail, распространяемой через Play Store, более невозможна.
+        В соответствии с правилами Google Play Store, поддержка небезопасных подключений к почтовым серверам с проблемами сертификатов для версии MultiMail, распространяемой через Play Store, более невозможна.
         Данную проблему может решить только провайдер электронной почты — приведённая выше информация об ошибке может помочь ему с разрешением возникшей ситуации.
     </string>
     <string name="title_advanced_browse">Просмотр сообщений на сервере</string>
@@ -1426,7 +1426,7 @@
     <string name="title_no_recorder">Нет подходящего приложения аудиозаписи</string>
     <string name="title_no_camera">Нет подходящего приложения камеры</string>
     <string name="title_no_saf">Нет метода доступа к хранилищу</string>
-    <string name="title_no_stream">У FairEmail нет разрешения на чтение этого файла</string>
+    <string name="title_no_stream">У MultiMail нет разрешения на чтение этого файла</string>
     <string name="title_no_stream_help">Это можно решить, выбрав файл с помощью современного приложения файлового менеджера или предоставив разрешение на чтение файлов</string>
     <string name="title_no_permissions">Приложение для выбора файлов не выдало разрешение на чтение файла</string>
     <string name="title_no_internet">Нет подходящего интернет-подключения</string>
@@ -1470,12 +1470,12 @@
     <string name="title_ask_show_amp_hint">AMP-сообщения создавались как динамически взаимодействующие с интернетом и, следовательно, по определению могут быть использованы, чтобы вас отслеживать</string>
     <string name="title_ask_view_file">Смотреть файл %1$s?</string>
     <string name="title_ask_delete_local">Удалить локальные сообщения? Сообщения останутся на удалённом сервере.</string>
-    <string name="title_ask_help">Помогите улучшить FairEmail</string>
+    <string name="title_ask_help">Помогите улучшить MultiMail</string>
     <string name="title_ask_reporting">Отправлять отчёты об ошибках?</string>
-    <string name="title_reporting_why">Отчёты об ошибках помогут улучшить FairEmail</string>
-    <string name="title_ask_review">Пожалуйста, оцените FairEmail</string>
-    <string name="title_ask_review_rationale">        Вы уже пользуетесь FairEmail некоторое время.
-        Мы были бы признательны, если бы вы оценили FairEmail в Play Store.
+    <string name="title_reporting_why">Отчёты об ошибках помогут улучшить MultiMail</string>
+    <string name="title_ask_review">Пожалуйста, оцените MultiMail</string>
+    <string name="title_ask_review_rationale">        Вы уже пользуетесь MultiMail некоторое время.
+        Мы были бы признательны, если бы вы оценили MultiMail в Play Store.
     </string>
     <string name="title_need_help">Нужна помощь</string>
     <string name="title_ask_once">Это сообщение будет показано только один раз, если вы не выберите \"Позже\"</string>
@@ -2064,8 +2064,8 @@
     <string name="title_hint_important">Важно</string>
     <string name="title_hint_sync">Загрузка сообщений может занять некоторое время в зависимости от скорости провайдера, интернет-соединения и устройства, а также от количества сообщений. Во время загрузки сообщений приложение может реагировать медленнее.</string>
     <string name="title_hint_sync_note">По умолчанию загружаются не все сообщения, чтобы ограничить использование памяти, батареи и передачи данных. Это поведение можно изменить долгим нажатием на папку в списке папок и выбрав \"Получить больше сообщений\".</string>
-    <string name="title_hint_battery">Поскольку FairEmail по умолчанию всегда получает сообщения, Android считает его всё время активным. Поэтому может показаться, что FairEmail всегда использует батарею, хотя на самом деле это не так.</string>
-    <string name="title_hint_reformat">По умолчанию FairEmail переформатирует сообщения по соображениям конфиденциальности и безопасности. Чтобы просмотреть исходное сообщение, нажмите значок \"полный экран\" над текстом сообщения.</string>
+    <string name="title_hint_battery">Поскольку MultiMail по умолчанию всегда получает сообщения, Android считает его всё время активным. Поэтому может показаться, что MultiMail всегда использует батарею, хотя на самом деле это не так.</string>
+    <string name="title_hint_reformat">По умолчанию MultiMail переформатирует сообщения по соображениям конфиденциальности и безопасности. Чтобы просмотреть исходное сообщение, нажмите значок \"полный экран\" над текстом сообщения.</string>
     <string name="title_hint_design">Дизайн преднамеренно не отвлекающий, но сохраняет высокую функциональность. Существует множество вариантов для настройки внешнего вида, но пожалуйста, поймите, что невозможно сделать всех полностью счастливыми одновременно.</string>
     <string name="title_hint_junk">Фильтрация спама должна выполняться почтовым сервером и не может быть надёжно выполнена на устройстве с ограниченными возможностями и питанием от батареи.</string>
     <string name="title_hint_junk_learn">Перемещая сообщения в/из папки \"Спам\", сервер электронной почты \"изучает\", что такое спам</string>
@@ -2162,13 +2162,13 @@
     <string name="title_pro_purchase">Купить</string>
     <string name="title_pro_one_time">%1$s (разовая покупка)</string>
     <string name="title_pro_no_play">Приложение Play Маркет не найдено</string>
-    <string name="title_pro_info">        Разработка FairEmail занимает буквально тысячи часов и, несмотря на это, большинство функций являются бесплатными для использования.
-        FairEmail серьёзно относится к вашей конфиденциальности, не показывает рекламу и не использует отслеживание или аналитику для монетизации.
-        Чтобы сделать проект FairEmail устойчивым в долгосрочной перспективе, некоторые удобства и расширенные функции являются платными.
-        FairEmail показывает небольшое сообщение, чтобы напоминать вам об этом. Оно будет удалено, если вы приобретёте функционал Pro.
+    <string name="title_pro_info">        Разработка MultiMail занимает буквально тысячи часов и, несмотря на это, большинство функций являются бесплатными для использования.
+        MultiMail серьёзно относится к вашей конфиденциальности, не показывает рекламу и не использует отслеживание или аналитику для монетизации.
+        Чтобы сделать проект MultiMail устойчивым в долгосрочной перспективе, некоторые удобства и расширенные функции являются платными.
+        MultiMail показывает небольшое сообщение, чтобы напоминать вам об этом. Оно будет удалено, если вы приобретёте функционал Pro.
     </string>
     <string name="title_pro_whichever">Какие бы функции ни были выбраны в качестве профессиональных, всегда найдётся кто-нибудь, кто будет жаловаться, что функция должна быть бесплатной. Пожалуйста, не будьте таким человеком.</string>
-    <string name="title_pro_google">FairEmail инициирует покупку в Play Store, но в конечном итоге Google управляет всем процессом покупки. Поэтому, пожалуйста, не обвиняйте приложение в случае каких-либо проблем!</string>
+    <string name="title_pro_google">MultiMail инициирует покупку в Play Store, но в конечном итоге Google управляет всем процессом покупки. Поэтому, пожалуйста, не обвиняйте приложение в случае каких-либо проблем!</string>
     <string name="title_pro_hide">Скрыть маленькое сообщение на %1$d недели</string>
     <string name="title_pro_hint">Покупка функций Pro позволит вам использовать все реализованные и будущие Pro-функции.</string>
     <string name="title_pro_price">Почему функции Pro так дороги?</string>
@@ -2178,7 +2178,7 @@
     <string name="title_pro_activated">Все функции Pro активированы</string>
     <string name="title_pro_valid">Все функции Pro активированы</string>
     <string name="title_pro_invalid">Неверный ответ</string>
-    <string name="title_pro_support">FairEmail нужна ваша помощь. Нажмите, чтобы купить профессиональный функционал и поддержать проект, либо отключите это напоминание.</string>
+    <string name="title_pro_support">MultiMail нужна ваша помощь. Нажмите, чтобы купить профессиональный функционал и поддержать проект, либо отключите это напоминание.</string>
     <string name="title_boundary_error">Ошибка при загрузке сообщений с почтового сервера</string>
     <string name="title_boundary_retry">Повторить</string>
     <string name="title_unexpected_error">Непредвиденная ошибка</string>
