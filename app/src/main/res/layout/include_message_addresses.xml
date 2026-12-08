@@ -16,7 +16,7 @@
     <ImageButton
         android:id="@+id/ibExpanderAddress"
         android:layout_width="0dp"
-        android:layout_height="24dp"
+        android:layout_height="32dp"
         android:background="?android:attr/selectableItemBackground"
         android:contentDescription="@string/title_legend_expander"
         android:visibility="visible"
