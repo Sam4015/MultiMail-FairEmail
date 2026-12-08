@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_search">FairEmail-haku</string>
+    <string name="app_search">MultiMail-haku</string>
     <string name="app_send_self">Lähetä itselle</string>
     <string name="app_changelog">Muutosloki</string>
-    <string name="app_welcome">FairEmail on avoimen lähdekoodin sähköpostiohjelma, joka on keskittynyt yksityisyyteen ja turvallisuuteen. Tästä syystä jotkin ominaisuudet saattavat toimia eri tavalla kuin mihin olet tottunut.</string>
+    <string name="app_welcome">MultiMail on avoimen lähdekoodin sähköpostiohjelma, joka on keskittynyt yksityisyyteen ja turvallisuuteen. Tästä syystä jotkin ominaisuudet saattavat toimia eri tavalla kuin mihin olet tottunut.</string>
     <string name="app_limitations">Esimerkiksi viestit oletusarvoisesti uudelleenmuotoillaan turvattomien elementtien poistamiseksi ja luettavuuden parantamiseksi, ja linkkien avaaminen on vahvistettava turvallisuuden vuoksi. Molemmat ominaisuudet voidaan haluttaessa poistaa käytöstä.</string>
     <string name="app_unsupported">Tämän laitteen Android-versiossa olevat bugit aiheuttavat kaatumisia</string>
     <string name="app_data_loss">Kaikki data saatetaan menettää</string>
@@ -163,9 +163,9 @@ Viestejä estetyiltä lähettäjiltä ei ladata.
     <string name="title_setup_quick">Pika-asettaminen</string>
     <string name="title_setup_intro">Tili asetetaan kolmessa vaiheessa, joiden jälkeen voit lähettää ja vastaanottaa sähköpostia</string>
     <string name="title_setup_simple">Muita valintoja ei tarvitse muuttaa</string>
-    <string name="title_setup_issue">FairEmail kehitettiin auttamaan sinua suojaamaan yksityisyyttäsi ja on kirjaimellisesti tuhansien työtuntien tulos. Jos sinulla on ongelmia, ota tukea saadaksesi ensin yhteyttä minuun ennen kuin jätät huonon arvion. Autan mielelläni!</string>
+    <string name="title_setup_issue">MultiMail kehitettiin auttamaan sinua suojaamaan yksityisyyttäsi ja on kirjaimellisesti tuhansien työtuntien tulos. Jos sinulla on ongelmia, ota tukea saadaksesi ensin yhteyttä minuun ennen kuin jätät huonon arvion. Autan mielelläni!</string>
     <string name="title_setup_quick_accounts">Lisää tai muuta tilejä</string>
-    <string name="title_setup_quick_support">Jotkin palveluntarjoajat tekevät tilin lisäämisestä vaikeaa. Älä syytä tästä FairEmailia, vaan kysy sen sijaan tukea.</string>
+    <string name="title_setup_quick_support">Jotkin palveluntarjoajat tekevät tilin lisäämisestä vaikeaa. Älä syytä tästä MultiMailia, vaan kysy sen sijaan tukea.</string>
     <string name="title_setup_quick_hint">Syötettyä sähköpostiosoitetta käytetään, kun haetaan tietoja asetusten määrittämistä varten sähköpostipalvelimelta ja osoitteesta autoconfig.thunderbird.net</string>
     <string name="title_setup_quick_patience">Ole kärsivällinen &#8230;</string>
     <string name="title_setup_quick_imap">IMAP-palvelin viestien vastaanottamiseen</string>
@@ -772,7 +772,7 @@ Viestejä estetyiltä lähettäjiltä ei ladata.
 Tämä avaa Androidin turvallisuusasetukset.        Avaimet ja varmenteet löytyvät yleensä edistyneistä asetuksista kohdasta Salaus ja kirjautumistiedot.    </string>
     <string name="title_advanced_power_menu">Lisää toimintoja Androidin virrankatkaisuvalikkoon</string>
     <string name="title_advanced_send_self">Lisää \'lähetä itselle\' Androidin jakamisvalikkoon</string>
-    <string name="title_advanced_external_search">Lisää \'FairEmail-haku\' Androidin tekstivalintavalikkoon</string>
+    <string name="title_advanced_external_search">Lisää \'MultiMail-haku\' Androidin tekstivalintavalikkoon</string>
     <string name="title_advanced_sort_answers">Järjestä vastausviestipohjat käytetyimmät ensin</string>
     <string name="title_advanced_shortcuts">Näytä usein käytetyt yhteystiedot Androidin jakamisvalikossa</string>
     <string name="title_advanced_ical_tentative">Tallenna vastaanotetut kutsut alustavina</string>
@@ -813,7 +813,7 @@ Tämä avaa Androidin turvallisuusasetukset.        Avaimet ja varmenteet löyty
     <string name="title_advanced_ai_input_reply">Syötä vastatun viestin teksti</string>
     <string name="title_advanced_entered_text">Syötetty teksti</string>
     <string name="title_advanced_sdcard">Haluan käyttää SD-korttia</string>
-    <string name="title_advanced_watchdog">Tarkista väliajoin, että FairEmail on edelleen aktiivinen</string>
+    <string name="title_advanced_watchdog">Tarkista väliajoin, että MultiMail on edelleen aktiivinen</string>
     <string name="title_advanced_updates">Tarkista GitHub-päivitykset</string>
     <string name="title_advanced_check_weekly">Tarkista viikoittain päivittäisen sijaan</string>
     <string name="title_advanced_beta">Tarkista, onko BitBucketissa testiversioita</string>
@@ -1106,7 +1106,7 @@ Tämä avaa Androidin turvallisuusasetukset.        Avaimet ja varmenteet löyty
     <string name="title_service_protocol">Tarkista uudelleen protokolla (SSL/TLS tai STARTTLS)</string>
     <string name="title_service_error10">Tälle tilille pitää tunnistautua uudestaan, minkä voi tehdä asetusvelholla</string>
     <string name="title_certificate_error">
-        Googlen Play Storen käytäntöjen vuoksi sen kautta jaellun FairEmail-version ei ole enää mahdollista tukea turvattomia yhteyksiä sähköpostipalvelimille, joilla on sertifikaattiongelmia.
+        Googlen Play Storen käytäntöjen vuoksi sen kautta jaellun MultiMail-version ei ole enää mahdollista tukea turvattomia yhteyksiä sähköpostipalvelimille, joilla on sertifikaattiongelmia.
         Ongelma voidaan ratkaista vain sähköpostipalvelun tarjoajan toimesta - edellä mainitut virhetiedot voivat auttaa heitä ratkaisemaan tämän ongelman.
     </string>
     <string name="title_advanced_browse">Selaa palvelimella olevia viestejä</string>
@@ -1362,7 +1362,7 @@ Tämä voi epäonnistua, minkä takia vanha viesti siirretään roskakoriin talt
     <string name="title_no_recorder">Sopivaa audiotallennussovellusta ei ole saatavilla</string>
     <string name="title_no_camera">Sopivaa kamerasovellusta ei ole saatavilla</string>
     <string name="title_no_saf">Storage access framework ei ole käytettävissä</string>
-    <string name="title_no_stream">FairEmaililla ei ole lupaa lukea tätä tiedostoa suoraan</string>
+    <string name="title_no_stream">MultiMaililla ei ole lupaa lukea tätä tiedostoa suoraan</string>
     <string name="title_no_stream_help">Tämä voidaan ratkaista valitsemalla tiedosto nykyaikaisemmalla tiedostonhallintasovelluksella tai myöntämällä lupa tiedostojen lukemiseen</string>
     <string name="title_no_permissions">Sovellus, jota käytettiin tiedoston valitsemiseen, ei myöntänyt oikeutta lukea sitä</string>
     <string name="title_no_internet">Ei verkkoyhteyttä tai ei sopivaa verkkoyhteyttä</string>
@@ -1405,11 +1405,11 @@ Tämä voi epäonnistua, minkä takia vanha viesti siirretään roskakoriin talt
     <string name="title_ask_show_amp_hint">AMP-viestit on suunniteltu dynaamisiksi ja yhdistämään internetiin ja voivat siten seurata sinua</string>
     <string name="title_ask_view_file">Näytä tiedosto %1$s?</string>
     <string name="title_ask_delete_local">Poistetaanko paikalliset viestit? Viestit säilyvät palvelimella.</string>
-    <string name="title_ask_help">Auta parantamaan FairEmailia</string>
+    <string name="title_ask_help">Auta parantamaan MultiMailia</string>
     <string name="title_ask_reporting">Lähetetäänkö virheraportteja?</string>
-    <string name="title_reporting_why">Virheraportointi auttaa FairEmailin kehittämisessä</string>
-    <string name="title_ask_review">Ole hyvä ja arvostele FairEmail</string>
-    <string name="title_ask_review_rationale">        Olet käyttänyt FairEmailia jo jonkin aikaa.        Olisi hyvä, jos voisit arvostella FairEmailin Play Kaupassa.
+    <string name="title_reporting_why">Virheraportointi auttaa MultiMailin kehittämisessä</string>
+    <string name="title_ask_review">Ole hyvä ja arvostele MultiMail</string>
+    <string name="title_ask_review_rationale">        Olet käyttänyt MultiMailia jo jonkin aikaa.        Olisi hyvä, jos voisit arvostella MultiMailin Play Kaupassa.
     </string>
     <string name="title_need_help">Tarvitsen apua</string>
     <string name="title_ask_once">Tämä viesti näytetään vain kerran, jos et valitse \'Myöhemmin\'</string>
@@ -1985,8 +1985,8 @@ Tämä voi epäonnistua, minkä takia vanha viesti siirretään roskakoriin talt
     <string name="title_hint_important">Tärkeä</string>
     <string name="title_hint_sync">Viestien lataaminen voi kestää riippuen verkkoyhteyden nopeudesta, käytettävästä laitteesta ja viestien lukumäärästä. Viestejä ladatessa sovellus voi toimia normaalia hitaammin.</string>
     <string name="title_hint_sync_note">Oletuksena kaikkia viestejä ei ladata tallennustilan, akun käytön ja tiedonsiirron rajoittamiseksi. Voit muuttaa tätä painamalla kansiota pitkään kansiolistassa ja valitsemalla \'Hae lisää viestejä\'.</string>
-    <string name="title_hint_battery">Koska FairEmail vastaanottaa viestit oletusarvoisesti aina, Android ilmoittaa FairEmailin olevan aina aktviininen. Saattaa vaikuttaa, että FairEmail käyttäisi aina akkua, vaikka niin ei olekaan.</string>
-    <string name="title_hint_reformat">FairEmail oletusarvoisesti uudelleenmuotoilee viestit yksityisyyden ja turvallisuuden takaamiseksi. Näet alkuperäisen viestin näpäyttämällä koko näytön kuvaketta viestin tekstin yläpuolella.</string>
+    <string name="title_hint_battery">Koska MultiMail vastaanottaa viestit oletusarvoisesti aina, Android ilmoittaa MultiMailin olevan aina aktviininen. Saattaa vaikuttaa, että MultiMail käyttäisi aina akkua, vaikka niin ei olekaan.</string>
+    <string name="title_hint_reformat">MultiMail oletusarvoisesti uudelleenmuotoilee viestit yksityisyyden ja turvallisuuden takaamiseksi. Näet alkuperäisen viestin näpäyttämällä koko näytön kuvaketta viestin tekstin yläpuolella.</string>
     <string name="title_hint_design">Ulkoasu on tarkoituksella tehty sellaiseksi, ettei se vie huomiota, mutta on hyvin toiminnallinen. Ulkoasun muokkaamiseen on paljon asetuksia, mutta on mahdotonta tehdä kaikki onnelliseksi samaan aikaan.</string>
     <string name="title_hint_junk">Roskapostin suodatus pitäisi tehdä sähköpostipalvelimella, eikä sitä voi tehdä luotettavasti akkukäyttöisellä laitteella, jolla on rajalliset ominaisuudet.</string>
     <string name="title_hint_junk_learn">Siirtämällä viestejä roskapostikansioon ja sieltä pois, sähköpostipalvelin \"oppii\" mitä roskaposti on</string>
@@ -2077,12 +2077,12 @@ Tämä voi epäonnistua, minkä takia vanha viesti siirretään roskakoriin talt
     <string name="title_pro_purchase">Osta</string>
     <string name="title_pro_one_time">%1$s (kertaluonteinen osto)</string>
     <string name="title_pro_no_play">Play Kauppaa ei löytynyt</string>
-    <string name="title_pro_info">FairEmailin kehittäminen kesti kirjaimellisesti tuhansia tunteja mutta siitä huolimatta useimmat ominaisuudet ovat ilmaisia käyttää.        FairEmail ottaa yksityisyytesi tosissaan eikä näytä mainoksia eikä käytä seurantaa tai analytiikkaa tienataakseen rahaa.
-        Jotta FairEmailin ylläpitäminen ja tukeminen olisi pitkällä aikavälillä mahdollista, jotkin mukavuutta tuovat ja edistyneemmät ominaisuudet eivät ole ilmaisia.
-        FairEmail näyttää pienen viestin muistuttaakseen sinua tästä. Viesti poistuu, jos ostat pro-ominaisuudet.
+    <string name="title_pro_info">MultiMailin kehittäminen kesti kirjaimellisesti tuhansia tunteja mutta siitä huolimatta useimmat ominaisuudet ovat ilmaisia käyttää.        MultiMail ottaa yksityisyytesi tosissaan eikä näytä mainoksia eikä käytä seurantaa tai analytiikkaa tienataakseen rahaa.
+        Jotta MultiMailin ylläpitäminen ja tukeminen olisi pitkällä aikavälillä mahdollista, jotkin mukavuutta tuovat ja edistyneemmät ominaisuudet eivät ole ilmaisia.
+        MultiMail näyttää pienen viestin muistuttaakseen sinua tästä. Viesti poistuu, jos ostat pro-ominaisuudet.
     </string>
     <string name="title_pro_whichever">Mitkä tahansa ominaisuuksista valitaan pro-ominaisuuksiksi, aina joku valittaa, että joku ominaisuus pitäisi olla ilmainen. Älä ole tuo henkilö.</string>
-    <string name="title_pro_google">FairEmail käynnistää Play Kauppa -oston, mutta Google hallinnoi ostoprosessia. Mahdolliset ongelmat eivät johdu sovelluksesta.</string>
+    <string name="title_pro_google">MultiMail käynnistää Play Kauppa -oston, mutta Google hallinnoi ostoprosessia. Mahdolliset ongelmat eivät johdu sovelluksesta.</string>
     <string name="title_pro_hide">Piilota pieni viesti %1$d viikoksi</string>
     <string name="title_pro_hint">Pro-ominaisuuksien ostaminen antaa oikeudet käyttää nykyisiä ja tulevia pro-ominaisuuksia sekä auttaa ylläpitämään ja tukemaan tätä sovellusta</string>
     <string name="title_pro_price">Miksi pro-ominaisuudet ovat niin kalliita?</string>
@@ -2092,7 +2092,7 @@ Tämä voi epäonnistua, minkä takia vanha viesti siirretään roskakoriin talt
     <string name="title_pro_activated">Kaikki pro-ominaisuudet on aktivoitu</string>
     <string name="title_pro_valid">Kaikki pro-ominaisuudet on aktivoitu</string>
     <string name="title_pro_invalid">Virheellinen vastaus</string>
-    <string name="title_pro_support">FairEmail tarvitsee apuasi. Napauta ja osta pro-ominaisuudet, jotta projekti jatkuu ja saat poistettua tämän viestin.</string>
+    <string name="title_pro_support">MultiMail tarvitsee apuasi. Napauta ja osta pro-ominaisuudet, jotta projekti jatkuu ja saat poistettua tämän viestin.</string>
     <string name="title_boundary_error">Virhe ladattaessa viestejä sähköpostipalvelimelta</string>
     <string name="title_boundary_retry">Yritä uudelleen</string>
     <string name="title_unexpected_error">Odottamaton virhe</string>
